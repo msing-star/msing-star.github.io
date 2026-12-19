@@ -90,6 +90,15 @@ def guide(title,sub,status,meta,href):
 <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5565">{E(meta)}</p>
 <div style="padding-top:4px"><a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open PDF</a></div>
 </article>'''
+CONDUIT_SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vTxPsNBIpc_reeEO_k1Y82GMlkLErurZ1_n4S_iM6yVl-OIbFhKw6V1MDacuRL2NTWhVv6m0oFfiKYg/pubhtml"
+KO_SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vRZpZEat_sW0cD58KfKQUvd0WtsY_c8dbI8crlt0JJLHMIclhRKboLEiOOwj2hcalPnInMGSKFSTdKP/pubhtml"
+def sheet(title,sub,href):
+    return f'''<article style="background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">{E(title)}</h3>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">{E(sub)}</p>
+<p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5565">Google Sheets · view only</p>
+<div style="padding-top:4px"><a href="{E(href)}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open sheet</a></div>
+</article>'''
 SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px;align-self:flex-start">
 <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Books &amp; field guides</h2>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Study books and field references I have compiled. Licenses are listed on each book.</p>
@@ -98,6 +107,10 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 {guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")}
 {guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")}
 {guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")}
+<h2 id="tables" style="margin:16px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Tables &amp; calculators</h2>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Field reference tables I keep in Google Sheets. They open read-only in your browser.</p>
+{sheet("Conduit Offset Bending Table","Offset bending reference for laying out and checking conduit offsets.",CONDUIT_SHEET)}
+{sheet("KO Spacing and Center-to-Center Spacing","Knockout spacing and center-to-center distances for laying out conduits into boxes and enclosures.",KO_SHEET)}
 <article style="background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">NEC Calculator</h3><span style="flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;{TAGS["gray"]}">Coming soon</span></div>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Google Sheets calculator for everyday NEC calculations, annotated with code references.</p>
@@ -126,6 +139,7 @@ page=f'''<!doctype html>
 <p style="margin:0;font-size:17px;line-height:1.5;color:#DCE3EC">Certified journeyman electrician · IBEW Local 11 inside wireman<br>Instrumentation · D2/T2 water operator · Covina, California</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">
 <a href="#guides" style="{BTNH};background:#FFFFFF;color:#1C2430">Books &amp; field guides</a>
+<a href="#tables" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Tables &amp; calculators</a>
 </div>
 </div>
 </header>
