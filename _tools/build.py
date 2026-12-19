@@ -1,0 +1,144 @@
+import html
+E=html.escape
+ACC="#1F5FAD"
+BTN_DARK="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#1C2430;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none"
+BTN_LIGHT="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #B7C0CC;color:#1C2430;font-size:14px;font-weight:600;text-decoration:none"
+TAGS={"green":"background:#E3F1E7;color:#1B5E33","gray":"background:#E8ECF2;color:#3A4658"}
+ICONS={
+"bolt":'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+"gauge":'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/>',
+"drop":'<path d="M12 2.7c-3.5 4.6-6 8.1-6 11.3a6 6 0 0 0 12 0c0-3.2-2.5-6.7-6-11.3z"/>',
+"snow":'<path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 3l3 3 3-3M9 21l3-3 3 3"/>',
+"shield":'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M12 9v6M9 12h6"/>',
+"clip":'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+"wrench":'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+"flame":'<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9.5 5 12 5 15a7 7 0 0 0 7 7z"/>',
+"star":'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+}
+def card(title,tag,tagc,issuer,mono=None,buttons=(),note=None):
+    t=f'<span style="flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;{TAGS[tagc]}">{E(tag)}</span>' if tag else ''
+    m=f'<p style="margin:0;font-family:\'IBM Plex Mono\',monospace;font-size:13px;line-height:1.5;color:#4A5565">{E(mono)}</p>' if mono else ''
+    n=f'<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">{E(note)}</p>' if note else ''
+    b=''
+    if buttons:
+        b='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px">'+''.join(
+            f'<a href="{E(u)}" target="_blank" rel="noopener" style="{BTN_DARK if d else BTN_LIGHT}">{E(l)}</a>' for l,u,d in buttons)+'</div>'
+    return f'''<article style="flex:1 1 300px;background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><h3 style="margin:0;font-size:18px;line-height:1.3;font-weight:600">{E(title)}</h3>{t}</div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4A5565">{E(issuer)}</p>{m}{n}{b}
+</article>'''
+def section(icon,name,cards):
+    pad='<div aria-hidden="true" style="flex:1 1 300px"></div>' if len(cards)%2 else ''
+    return f'''<section style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[icon]}</svg>{E(name)}</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">{"".join(cards)}{pad}</div>
+</section>'''
+DIR="https://dir.ca.gov/dlse/ecu/ElectCert/electcertsearch.asp"
+SWRCB="https://wbapps.waterboards.ca.gov/opcert/PublicSearchDw.xhtml"
+ETA="https://www.electricaltrainingalliance.org/training/InstrumentationCertification#tabCandidates"
+S=[
+section("bolt","Electrical",[
+ card("Certified General Electrician","Active","green","State of California, Dept. of Industrial Relations","No. 175770 · Valid Dec 28, 2026 – Dec 28, 2029",[("Verify with state",DIR,1),("View card","guides/dir-electrician-card.jpg",0)],"On the state lookup, search by name: Quach"),
+ card("Certificate of Completion of Apprenticeship: Electrician","Complete","green","U.S. Department of Labor, Office of Apprenticeship · Sponsor: Los Angeles County Electrical JATC","Completed Dec 28, 2023 · Digital ID 2276925",[("View certificate","guides/dol-apprenticeship-certificate.jpg",0)]),
+ card("Medium Voltage Cable Splicing, 1–35 kV","Active","green","LA Electrical Training Trust (IBEW Local 11)","Since June 2026 · Union classification: Cable Splicer",[("View dues receipt (CBLSPL)","guides/ibew-dues-receipt.jpg",0)],"Valid while an active union member. Terminations, hand-taped splices, cold/heat shrink kits, hi-pot testing."),
+ card("EVITP Certification","Active","green","Electric Vehicle Infrastructure Training Program"),
+ card("IBEW Local 11 — Inside Wireman Journeyman","Member","green","International Brotherhood of Electrical Workers","Journeyman Wireman · Cable Splicer",[("View dues receipt","guides/ibew-dues-receipt.jpg",0)]),
+ card("California Advanced Lighting Controls Technical Program","Complete","green","CALCTP · LA Electrical Training Trust · Instructor Kevin Coke","Completed Jul 31, 2025",[("View certificate","guides/calctp-certificate.jpg",0)]),
+]),
+section("gauge","Instrumentation & fiber optics",[
+ card("Instrumentation Calibration Technician","Active","green","Electrical Training Alliance · EPRI STE IC.04.01","Aug 2024 – Aug 2027",[("Verify",ETA,1)],"On the Candidates tab, search: Quach"),
+ card("Electrical & Instrumentation Technologist, Grade 1","Active","green","California Water Environment Association (CWEA)","Dec 2026 – Dec 2027"),
+ card("Certified Fiber Optic Technician (CFOT)","Active","green","The Fiber Optic Association (FOA)","Jun 2025 – Jun 2028",[("Verify credential","https://bcert.me/sqhrsqzyg",1)]),
+ card("Certified Control Systems Technician (CCST)","Planned","gray","International Society of Automation (ISA)"),
+]),
+section("drop","Water operations",[
+ card("Water Distribution Operator, Grade D2","Active","green","CA State Water Resources Control Board · also holds D1","No. 59435 · Valid through Sep 2028",[("Verify with state",SWRCB,1)]),
+ card("Water Treatment Operator, Grade T2","Active","green","CA State Water Resources Control Board · also holds T1","No. 48366 · Valid through Sep 2028",[("Verify with state",SWRCB,1)]),
+]),
+section("snow","HVAC / Refrigeration",[
+ card("EPA Section 608, Universal","Lifetime","green","U.S. EPA technician certification · Core, Type I, II and III passed","Cert # 2412239693113 · Nov 5, 2026",[("View results","guides/epa-608-results.png",0)]),
+]),
+section("flame","Welding",[
+ card("SMAW (Stick)",None,"green","E7018 and E6010 · plate in all standard positions: flat, horizontal, vertical, overhead (1G–4G, 1F–4F)",None,(),"Not pipe positions (5G/6G)."),
+ card("GMAW (MIG)",None,"green","Flat, horizontal and vertical uphill · sheet metal to 3/8 in steel"),
+ card("FCAW (Flux-Core)",None,"green","NR-232 self-shielded wire · flat and horizontal"),
+ card("GTAW (TIG)",None,"green","Flat and horizontal · sheet metal steel and aluminum"),
+ card("Training",None,"green","Mt. San Antonio College welding program · welds inspected by a working AWS Certified Welding Inspector",None,(),"These are skills, not welding certifications."),
+]),
+section("shield","Safety",[
+ card("OSHA 30, Construction","Active","green","Cal/OSHA endorsement · UC San Diego Extension OTI Education Center","No. 34-602298498 · Issued Mar 3, 2024",[("View card","guides/osha30-card.jpg",0)],"Trainer: Murat Kayali"),
+ card("BLS Provider (CPR & AED)","Active","green","American Heart Association","eCard 265413390508 · Jul 2025 – Jul 2027",[("Verify eCard","https://ecards.heart.org/Student/MyeCards",1),("View card","guides/aha-bls-card.jpg",0)],"Use the Employer tab and enter the eCard code."),
+ card("Refinery Safety Overview (RSO), 20-Hour","Active","green","OSCA High Hazard Facility Training","Sep 2025 – Sep 2028"),
+ card("Other safety qualifications",None,"green","OSHA 10 · Los Angeles Qualified Safety Person · Scissor lift certified"),
+]),
+section("clip","Construction management",[
+ card("Procore Certified: Project Manager (Project Management)","Active","green","Procore Academy","Credential ID wsomyje9mtmp"),
+ card("Procore Certified: Project Manager (Quality & Safety)","Active","green","Procore Academy","Credential ID corpg6fw4c57"),
+ card("Procore Certified: Intro to Construction Contracts","Active","green","Procore Academy","Credential ID x4rmy9uev3j8"),
+]),
+section("star","Recognition",[
+ card("“Top Gun” Merit Award, 2020 and 2022",None,"green","Work Merit Program, Taft Electric"),
+ card("NECA Electrical Excellence Award, 2022",None,"green","Project team: Santa Monica City Yards Fleet Building"),
+]),
+]
+
+def guide(title,sub,status,meta,href):
+    st=f'<span style="flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;{TAGS["gray" if status!="Complete" else "green"]}">{E(status)}</span>'
+    return f'''<article style="background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">{E(title)}</h3>{st}</div>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">{E(sub)}</p>
+<p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5565">{E(meta)}</p>
+<div style="padding-top:4px"><a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open PDF</a></div>
+</article>'''
+SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px;align-self:flex-start">
+<h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Books &amp; field guides</h2>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Study books and field references I have compiled. Licenses are listed on each book.</p>
+{guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems.","Draft","406 pages · 2.6 MB · CC BY-NC-SA 4.0","guides/conduit-bending.pdf")}
+{guide("Lessons In Electric Circuits, Vol. III: Semiconductors","Completed and condensed edition of Tony R. Kuphaldt's text, with missing sections written and worked examples added.","Draft","191 pages · 1.1 MB · CC BY 4.0","guides/liec-vol3-semiconductors.pdf")}
+{guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")}
+{guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")}
+{guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")}
+<article style="background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">NEC Calculator</h3><span style="flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;{TAGS["gray"]}">Coming soon</span></div>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Google Sheets calculator for everyday NEC calculations, annotated with code references.</p>
+</article>
+</aside>'''
+
+BTNH="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none"
+page=f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allen Quach — Certifications</title>
+<meta name="description" content="Professional certifications of Allen Quach, commercial and industrial electrician.">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{{margin:0}} a:focus-visible{{outline:3px solid #7FB0F0;outline-offset:2px}}</style>
+</head>
+<body>
+<div style="background:#F4F5F7;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1C2430;padding:0 0 48px;min-height:100vh">
+<header style="background:#1C2430;color:#FFFFFF;padding:48px 24px 40px">
+<div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#C9D3E0">Professional certifications</div>
+<h1 style="margin:0;font-size:40px;line-height:1.1;font-weight:700">Allen Quach</h1>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#DCE3EC">Certified journeyman electrician · IBEW Local 11 inside wireman<br>Instrumentation · D2/T2 water operator · Covina, California</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">
+<a href="#guides" style="{BTNH};background:#FFFFFF;color:#1C2430">Books &amp; field guides</a>
+</div>
+</div>
+</header>
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-wrap:wrap;gap:40px 32px;align-items:flex-start">
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:40px">
+{"".join(S)}
+</main>
+{SIDE}
+<footer style="flex:1 1 100%;border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Last updated December 2026. Use the “Verify” links to check a certification directly with the issuing agency.</footer>
+</div>
+</div>
+</body>
+</html>
+'''
+import os; open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html'),'w').write(page)
+print(len(page))
