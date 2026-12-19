@@ -1,4 +1,4 @@
-import html
+import html, os
 E=html.escape
 ACC="#1F5FAD"
 BTN_DARK="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#1C2430;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none"
@@ -97,6 +97,27 @@ def guide(title,sub,status,meta,href):
 <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5565">{E(meta)}</p>
 <div style="padding-top:4px"><a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open PDF</a></div>
 </article>'''
+
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+def pdfmeta(href,extra=''):
+    f=os.path.join(ROOT,href); kb=os.path.getsize(f)/1024
+    try:
+        import pypdf; n=len(pypdf.PdfReader(f).pages); pg=f"{n} page{'s' if n!=1 else ''} · "
+    except Exception: pg=''
+    sz=f"{kb/1024:.1f} MB" if kb>=1000 else f"{kb:.0f} KB"
+    return pg+sz+(' · '+extra if extra else '')
+def doc(title,sub,href,extra='',more=()):
+    btns=f'<a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open PDF</a>'+''.join(
+        f'<a href="{h}" target="_blank" rel="noopener" style="{BTN_LIGHT}">{E(l)}</a>' for l,h in more)
+    return f'''<article style="flex:1 1 280px;background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">{E(title)}</h3>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">{E(sub)}</p>
+<p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5565">{E(pdfmeta(href,extra))}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px">{btns}</div>
+</article>'''
+def sdoc(*a,**k): return doc(*a,**k).replace('flex:1 1 280px;','',1)
+def h2(id_,icon_svg,name,top=True):
+    return f'<h2 id="{id_}" style="margin:{"16px" if top else "0"} 0 0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon_svg}</svg>{E(name)}</h2>'
 CONDUIT_SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vTxPsNBIpc_reeEO_k1Y82GMlkLErurZ1_n4S_iM6yVl-OIbFhKw6V1MDacuRL2NTWhVv6m0oFfiKYg/pubhtml"
 KO_SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vRZpZEat_sW0cD58KfKQUvd0WtsY_c8dbI8crlt0JJLHMIclhRKboLEiOOwj2hcalPnInMGSKFSTdKP/pubhtml"
 def sheet(title,sub,href):
@@ -119,6 +140,15 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 {guide("Delta or Wye? Transformer Bank Connections","How to read a bank drawing as delta or wye with a landing table, then make each connection safely: open-corner test, voltage checks, the four bank combinations.","Complete","6 pages · 263 KB","guides/delta-or-wye-guide.pdf")}
 {guide("Commercial Electrical Rough-In Inspection Checklist","LADBS-oriented pre-inspection walk: raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm and coordination.","Complete","9 pages · 255 KB","guides/electrical-rough-in-checklist.pdf")}
 {guide("Electrical Construction Hold-Point Checklist","Six hold points from underground to final, built from the 2023 LADBS correction list, with common expensive failures.","Complete","10 pages · 264 KB","guides/electrical-hold-point-checklist.pdf")}
+{h2("quickref",'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',"Quick reference sheets")}
+{sdoc("Grounding Electrode System","Grounding and bonding at the main service and a separately derived system, per 2023 NEC / 2025 CEC. Redrawn as a clean landscape sheet.","guides/grounding-electrode-system.pdf","11 × 8.5 in")}
+{sdoc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in")}
+{sdoc("Decimal Feet to Inches","Dial chart: hundredths of a foot on the outer ring, inches on the inner ring. 0.01 ft ≈ 1/8 in.","guides/decimal-feet-to-inches.pdf")}
+<article style="background:#1C2430;color:#FFFFFF;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">More study notes</h3>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#DCE3EC">Biochemistry, languages, writing and memory aids I have made for my own study.</p>
+<div style="padding-top:4px"><a href="notes.html" style="{BTN_LIGHT};background:#FFFFFF;border-color:#FFFFFF">Open study notes</a></div>
+</article>
 <h2 id="cards" style="margin:16px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Wallet field cards</h2>
 <article style="background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
 <h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">Printed reference cards</h3>
@@ -159,6 +189,7 @@ page=f'''<!doctype html>
 <a href="#guides" style="{BTNH};background:#FFFFFF;color:#1C2430">Books &amp; field guides</a>
 <a href="#tables" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Tables &amp; calculators</a>
 <a href="#cards" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Wallet field cards</a>
+<a href="notes.html" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Study notes</a>
 </div>
 </div>
 </header>
@@ -175,3 +206,53 @@ page=f'''<!doctype html>
 '''
 import os; open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html'),'w').write(page)
 print(len(page))
+
+BOOK='<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>'
+FLASK='<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/><path d="M7 15h10"/>'
+GLOBE='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+PEN='<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+BULB='<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'
+def nsec(id_,icon,name,intro,cards):
+    return f"""<section style="display:flex;flex-direction:column;gap:16px">{h2(id_,icon,name,False)}
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4A5565">{E(intro)}</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px">{"".join(cards)}{'<div aria-hidden="true" style="flex:1 1 280px"></div>'*(3-len(cards)%3 if len(cards)%3 else 0)}</div></section>"""
+NS=[
+nsec("bio",FLASK,"Biochemistry & chemistry","Pre-med and organic chemistry memorization sheets.",[
+ doc("Metabolic Pathways","Structure after every step: glycolysis, citric acid cycle and more, with enzyme, cofactors and reaction type on each card.","notes/metabolic-pathways.pdf"),
+ doc("More Metabolic Pathways","The rest of a Lehninger-style course, plus pathways that come back in physiology, pharmacology and boards.","notes/more-metabolic-pathways.pdf"),
+ doc("Oxidative Phosphorylation","How the electron transport chain pumps protons and ATP synthase spends them.","notes/oxidative-phosphorylation.pdf"),
+ doc("Amino Acids: The 20 Structures","Letter, code, name and side chain for all 20, drawn as at pH 7.","notes/amino-acids.pdf"),
+ doc("Acid Strength & pKa","A dozen anchor pKa values that let you predict organic mechanisms instead of memorizing them.","notes/pka-field-guide.pdf"),
+ doc("Periodic Table (Short Form)","Name, symbol and mass for every element on one sheet.","notes/periodic-table-a3.pdf","A3 landscape"),
+]),
+nsec("lang",GLOBE,"Languages","Characters, grammar and etiquette across East Asian and European languages.",[
+ doc("Chinese Character Components","74 meaning parts and 105 sound families from the ~2,000 most common characters, simplified with traditional.","notes/chinese-components-jyutping.pdf","pinyin + Jyutping",[("Pinyin-only version","notes/chinese-components.pdf")]),
+ doc("Japanese & Korean Sentence Structure","Side-by-side sentence patterns in polite forms: verb last, postpositions, head-final clauses.","notes/japanese-korean-sentence-structure.pdf"),
+ doc("Forms of Address","Cut-out cards on honorifics, kinship terms and diminutives: Japanese, Korean, Vietnamese, Cantonese, Turkish, Spanish, Portuguese, Slavic, French and British English.","notes/forms-of-address-cards.pdf"),
+]),
+nsec("writing",PEN,"Writing & rhetoric","How classical and French schooling teach sentences, paragraphs and arguments.",[
+ doc("The Cicero Method","How Europe learned to build a sentence, a paragraph and an argument, explained in plain modern English.","notes/cicero-method.pdf","2nd edition"),
+ doc("The English Ciceronians: Study Guide","How Johnson, Gibbon, Burke, Addison, Swift, Hume, Smith and Goldsmith built their prose.","notes/english-ciceronians-guide.pdf"),
+ doc("The English Ciceronians: A Reader","Thirty-four passages from the 18th-century masters, set out for reading aloud and marking up.","notes/english-ciceronians-reader.pdf"),
+ doc("From Choppy to Polished","Writing formal French for English speakers: long sentences, nominalization and connectors.","notes/from-choppy-to-polished-french.pdf"),
+ doc("French School Essay Methods, Translated","Dissertation, commentaire, explication linéaire and contraction, from Eduscol guidance and teacher handouts.","notes/french-school-essay-methods.pdf","2nd edition"),
+]),
+nsec("misc",BULB,"Memory aids & misc","Odds and ends.",[
+ doc("Morse Code Cards","Cut-out flash cards in Koch order for learning by sound.","notes/morse-code-cards.pdf"),
+ doc("NATO Phonetic Alphabet","A four-scene story mnemonic for Alfa through Zulu.","notes/nato-alphabet-story.pdf"),
+]),
+]
+npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications</title>','<title>Allen Quach — Study Notes</title>')+f"""<header style="background:#1C2430;color:#FFFFFF;padding:40px 24px 32px">
+<div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#C9D3E0">Study notes</div>
+<h1 style="margin:0;font-size:36px;line-height:1.1;font-weight:700">Allen Quach</h1>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#DCE3EC">Printable sheets and guides from my own study, outside the trade.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">
+<a href="index.html" style="{BTNH};background:#FFFFFF;color:#1C2430">← Certifications</a>
+</div></div></header>
+<main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
+{"".join(NS)}
+<footer style="border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Made for my own study; check against your course materials. Last updated December 2026.</footer>
+</main></div></body></html>
+"""
+open(os.path.join(ROOT,'notes.html'),'w').write(npage)
