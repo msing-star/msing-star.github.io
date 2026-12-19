@@ -56,7 +56,7 @@ section("drop","Water operations",[
  card("Water Treatment Operator, Grade T2","Active","green","CA State Water Resources Control Board · also holds T1","No. 48366 · Valid through Sep 2028",[("Verify with state",SWRCB,1)]),
 ]),
 section("snow","HVAC / Refrigeration",[
- card("EPA Section 608, Universal","Lifetime","green","ESCO Institute (EPA-approved certifying organization) · Core, Type I, II and III passed","Cert # 2412239693113 · Student ID 2412239 · Nov 5, 2026",[("View ESCO record","guides/epa-608-esco-record.png",0)],"Section 608 certification does not expire."),
+ card("EPA Section 608, Universal","Lifetime","green","ESCO Institute (EPA-approved certifying organization) · Core, Type I, II and III passed","Cert # 2412239693113 · Student ID 2412239 · Nov 5, 2026",[("Verify with ESCO","https://www.escogroup.org/Training/CertifiedEpa608.aspx",1),("View ESCO record","guides/epa-608-esco-record.png",0)],"On the ESCO lookup, search Last Name: Quach, First Name: Allen. Section 608 certification does not expire."),
 ]),
 section("flame","Welding",[
  card("SMAW (Stick)",None,"green","E7018 and E6010 · plate in all standard positions: flat, horizontal, vertical, overhead (1G–4G, 1F–4F)",None,(),"Not pipe positions (5G/6G)."),
