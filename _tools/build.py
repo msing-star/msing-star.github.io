@@ -116,6 +116,11 @@ def doc(title,sub,href,extra='',more=()):
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px">{btns}</div>
 </article>'''
 def sdoc(*a,**k): return doc(*a,**k).replace('flex:1 1 280px;','',1)
+def soon(title,sub):
+    return f'''<article style="background:#FFFFFF;border:1px dashed #B7C0CC;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">{E(title)}</h3><span style="flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;{TAGS["gray"]}">Coming soon</span></div>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">{E(sub)}</p>
+</article>'''
 def h2(id_,icon_svg,name,top=True):
     return f'<h2 id="{id_}" style="margin:{"16px" if top else "0"} 0 0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon_svg}</svg>{E(name)}</h2>'
 CONDUIT_SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vTxPsNBIpc_reeEO_k1Y82GMlkLErurZ1_n4S_iM6yVl-OIbFhKw6V1MDacuRL2NTWhVv6m0oFfiKYg/pubhtml"
@@ -140,6 +145,8 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 {guide("Delta or Wye? Transformer Bank Connections","How to read a bank drawing as delta or wye with a landing table, then make each connection safely: open-corner test, voltage checks, the four bank combinations.","Complete","6 pages · 263 KB","guides/delta-or-wye-guide.pdf")}
 {guide("Commercial Electrical Rough-In Inspection Checklist","LADBS-oriented pre-inspection walk: raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm and coordination.","Complete","9 pages · 255 KB","guides/electrical-rough-in-checklist.pdf")}
 {guide("Electrical Construction Hold-Point Checklist","Six hold points from underground to final, built from the 2023 LADBS correction list, with common expensive failures.","Complete","10 pages · 264 KB","guides/electrical-hold-point-checklist.pdf")}
+{soon("Cross-Connection Control Assemblies","Field notes on backflow prevention for drinking water: RP, DC, PVB and SVB assemblies, how they work and how they are tested.")}
+{soon("Lighting Controls Field Manual","Commissioning and troubleshooting notes for advanced lighting controls, built from CALCTP training and manufacturer guides.")}
 {h2("quickref",'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',"Quick reference sheets")}
 {sdoc("Grounding Electrode System","Grounding and bonding at the main service and a separately derived system, per 2023 NEC / 2025 CEC. Redrawn as a clean landscape sheet.","guides/grounding-electrode-system.pdf","11 × 8.5 in")}
 {sdoc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in")}
