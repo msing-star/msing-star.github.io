@@ -13,6 +13,7 @@ ICONS={
 "clip":'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
 "wrench":'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
 "flame":'<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9.5 5 12 5 15a7 7 0 0 0 7 7z"/>',
+"tripod":'<path d="M9 3h6v4H9zM12 7v3M12 10 5 21M12 10l7 11M12 10v11"/>',
 "star":'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
 }
 def card(title,tag,tagc,issuer,mono=None,buttons=(),note=None):
@@ -64,6 +65,12 @@ section("flame","Welding",[
  card("FCAW (Flux-Core)",None,"green","NR-232 self-shielded wire · flat and horizontal"),
  card("GTAW (TIG)",None,"green","Flat and horizontal · sheet metal steel and aluminum"),
  card("Training",None,"green","Mt. San Antonio College welding program · welds inspected by a working AWS Certified Welding Inspector",None,(),"These are skills, not welding certifications."),
+]),
+section("tripod","Surveying",[
+ card("Total station operation",None,"green","Set up over a point: tripod, leveling and centering · combined angle and EDM distance measurement"),
+ card("Differential leveling",None,"green","Level and rod · backsights, foresights, turning points and elevation field notes"),
+ card("Angles (theodolite)",None,"green","Horizontal and vertical angles · bearings and azimuths"),
+ card("Training",None,"green","Mt. San Antonio College SURV 1A, Total Station Surveying · Fall 2026",None,(),"Entry-level field skills from one course, plus traverse, area and mapping computations. These are skills, not certifications."),
 ]),
 section("shield","Safety",[
  card("OSHA 30, Construction","Active","green","Cal/OSHA endorsement · UC San Diego Extension OTI Education Center","No. 34-602298498 · Issued Mar 3, 2024",[("View card","guides/osha30-card.jpg",0)],"Trainer: Murat Kayali"),
