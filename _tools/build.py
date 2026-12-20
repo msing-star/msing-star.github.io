@@ -64,7 +64,7 @@ section("flame","Welding",[
  card("GMAW (MIG)",None,"green","Flat, horizontal and vertical uphill · sheet metal to 3/8 in steel"),
  card("FCAW (Flux-Core)",None,"green","NR-232 self-shielded wire · flat and horizontal"),
  card("GTAW (TIG)",None,"green","Flat and horizontal · sheet metal steel and aluminum"),
- card("Training",None,"green","Mt. San Antonio College welding program · welds inspected by a working AWS Certified Welding Inspector",None,(),"These are skills, not welding certifications."),
+ card("Training",None,"green","Mt. San Antonio College welding program · welds inspected by a working AWS Certified Welding Inspector",None,[("Welding symbols guide","guides/welding-symbols-guide.pdf",0)],"These are skills, not welding certifications."),
 ]),
 section("tripod","Surveying",[
  card("Total station operation",None,"green","Set up over a point: tripod, leveling and centering · combined angle and EDM distance measurement"),
@@ -136,13 +136,17 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Books &amp; field guides</h2>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Study books and field references I have compiled. Licenses are listed on each book.</p>
 {guide("E/I Technician Binder: Electrical & Instrumentation","Instrumentation reference and exam binder for CWEA E/I Grades 1–2 and ISA CCST Levels 1–2: safety and codes, measurement and calibration, process control and tuning, final control elements, motors and drives.","Complete",pdfmeta("guides/ei-technician-binder.pdf"),"guides/ei-technician-binder.pdf")}
+{guide('Measurement Uncertainty: Methods & Worked Examples',"31 techniques from Possolo & Meija's Measurement Uncertainty: A Reintroduction, each worked on the book's own data: propagation, Monte Carlo, calibration curves, comparisons, Bayesian and consensus methods.","Complete",pdfmeta('guides/measurement-uncertainty.pdf','CC BY-SA 4.0'),'guides/measurement-uncertainty.pdf')}
 {guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems.","Draft","406 pages · 2.6 MB · CC BY-NC-SA 4.0","guides/conduit-bending.pdf")}
 {guide("Lessons In Electric Circuits, Vol. III: Semiconductors","Completed and condensed edition of Tony R. Kuphaldt's text, with missing sections written and worked examples added.","Draft","191 pages · 1.1 MB · CC BY 4.0","guides/liec-vol3-semiconductors.pdf")}
 {guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")}
 {guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")}
 {guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")}
+{guide("Pipe Fabricator's Blue Book: Where the Numbers Come From","Theory companion to Graves' Blue Book: the geometry behind its ordinate tables for tees, laterals, dummy legs, miters, elbow cuts and plate holes, checked against the book, with a conduit-bending comparison.","Complete",pdfmeta('guides/pipe-fabricators-blue-book-companion.pdf'),'guides/pipe-fabricators-blue-book-companion.pdf')}
+{guide('Welding Symbols: Reading the AWS A2.4 System','Every welding symbol from the class deck redrawn and explained, plus what the deck leaves out: finishing letters, sequence of operations, unequal-leg fillets and NDE symbols.',"Complete",pdfmeta('guides/welding-symbols-guide.pdf'),'guides/welding-symbols-guide.pdf')}
 {guide("Field Guide: Which Phase Is This Circuit On? (3-Phase)","Digit-sum method for finding a 3-phase panel circuit's phase without dividing by 6, with a speed drill for circuits 43–84.","Complete","3 pages · 183 KB","guides/field-guide-3-phase-digit-sum.pdf")}
 {guide("Field Guide: Which Leg Is This Circuit On? (Split-Phase)","Last-digit flip method for 120/240 V panels: L1 or L2 from the last two digits, with practice and answer key.","Complete","2 pages · 169 KB","guides/field-guide-split-phase-last-digit.pdf")}
+{guide('Transformer Principles & Applications 2: Review Key, Explained','26 review questions answered from the ground up: grounding, delta/wye, harmonics, K-rated transformers, autotransformers, buck-boost, control transformers, PTs, CTs and Variacs.',"Complete",pdfmeta('guides/transformer-principles-2-review.pdf'),'guides/transformer-principles-2-review.pdf')}
 {guide("Delta or Wye? Transformer Bank Connections","How to read a bank drawing as delta or wye with a landing table, then make each connection safely: open-corner test, voltage checks, the four bank combinations.","Complete","6 pages · 263 KB","guides/delta-or-wye-guide.pdf")}
 {guide("Commercial Electrical Rough-In Inspection Checklist","LADBS-oriented pre-inspection walk: raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm and coordination.","Complete","9 pages · 255 KB","guides/electrical-rough-in-checklist.pdf")}
 {guide("Electrical Construction Hold-Point Checklist","Six hold points from underground to final, built from the 2023 LADBS correction list, with common expensive failures.","Complete","10 pages · 264 KB","guides/electrical-hold-point-checklist.pdf")}
@@ -237,6 +241,7 @@ nsec("math",SIGMA,"Mathematics","Engineering math guides with worked examples an
  doc("Vector Calculus: A Working Guide","What each operator measures, the equation sheet, worked problems and traps; the big theorems as one idea.","notes/vector-calculus.pdf"),
  doc("Differential Equations: A Deep Dive","Methods, pictures and worked examples, starting from the capacitor equation, and where people lose points.","notes/differential-equations.pdf"),
  doc("Laplace and Inverse Laplace Transforms","Turn a function of time into algebra in s, solve there and come back, with RLC, RC and RL circuit sections.","notes/laplace-transforms.pdf","duplex color"),
+ doc("SVD & QM Eigenvectors","Singular value decomposition step by step, the same eigenvector machinery in quantum mechanics, and 12 practice problems with an answer key.","notes/svd-qm-eigenvectors.pdf"),
  doc("Integration by Parts","The formula, choosing u, the DI (tabular) method and the other shortcuts.","notes/integration-by-parts.pdf"),
  doc("Alternative Methods in Mathematics","Shortcuts classrooms often skip, from Algebra II through multivariable calculus.","notes/alternative-math-methods.pdf"),
 ]),
@@ -250,6 +255,9 @@ nsec("bio",FLASK,"Biochemistry & chemistry","Pre-med and organic chemistry memor
 ]),
 nsec("lang",GLOBE,"Languages","Characters, grammar and etiquette across East Asian and European languages.",[
  doc("Chinese Character Components","74 meaning parts and 105 sound families from the ~2,000 most common characters, simplified with traditional.","notes/chinese-components-jyutping.pdf","pinyin + Jyutping",[("Pinyin-only version","notes/chinese-components.pdf")]),
+ doc("Chinese Character Components, Sheet 2","Components Sheet 1 left out, plus meaning parts and sound families for characters ranked 2,001–4,000.","notes/chinese-components-sheet-2.pdf"),
+ doc("600 Common Chinese Characters","Simplified and traditional, pinyin and Jyutping, how each is built, plus 400 common words and the sound families.","notes/600-common-chinese-characters.pdf"),
+ doc("Mandarin & Cantonese Word Order","The sentence template built up slot by slot in both languages, and where Cantonese order differs from Mandarin.","notes/mandarin-cantonese-word-order.pdf"),
  doc("Japanese & Korean Sentence Structure","Side-by-side sentence patterns in polite forms: verb last, postpositions, head-final clauses.","notes/japanese-korean-sentence-structure.pdf"),
  doc("Forms of Address","Cut-out cards on honorifics, kinship terms and diminutives: Japanese, Korean, Vietnamese, Cantonese, Turkish, Spanish, Portuguese, Slavic, French and British English.","notes/forms-of-address-cards.pdf"),
 ]),
