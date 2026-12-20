@@ -41,14 +41,14 @@ S=[
 section("bolt","Electrical",[
  card("Certified General Electrician","Active","green","State of California, Dept. of Industrial Relations","No. 175770 · Valid Dec 28, 2026 – Dec 28, 2029",[("Verify with state",DIR,1),("View card","guides/dir-electrician-card.jpg",0)],"On the state lookup, search by name: Quach"),
  card("Certificate of Completion of Apprenticeship: Electrician","Complete","green","U.S. Department of Labor, Office of Apprenticeship · Sponsor: Los Angeles County Electrical JATC","Completed Dec 28, 2023 · Digital ID 2276925",[("View certificate","guides/dol-apprenticeship-certificate.jpg",0)]),
- card("Medium Voltage Cable Splicing, 1–35 kV","Active","green","LA Electrical Training Trust (IBEW Local 11)","Since June 2026 · Union classification: Cable Splicer",[("View dues receipt (CBLSPL)","guides/ibew-dues-receipt.jpg",0)],"Valid while an active union member. Terminations, hand-taped splices, cold/heat shrink kits, hi-pot testing."),
+ card("Medium Voltage Cable Splicing, 1–35 kV","Active","green","LA Electrical Training Trust (IBEW Local 11)","Since June 2026 · Union classification: Cable Splicer",[("View union card (CBLSPL)","guides/ibew-dues-receipt.jpg",0)],"Valid while an active union member. Terminations, hand-taped splices, cold/heat shrink kits, hi-pot testing."),
  card("EVITP Certification","Active","green","Electric Vehicle Infrastructure Training Program"),
- card("IBEW Local 11 — Inside Wireman Journeyman","Member","green","International Brotherhood of Electrical Workers","Journeyman Wireman · Cable Splicer",[("View dues receipt","guides/ibew-dues-receipt.jpg",0)]),
+ card("IBEW Local 11 — Inside Wireman Journeyman","Member","green","International Brotherhood of Electrical Workers","Journeyman Wireman · Cable Splicer",[("View union card","guides/ibew-dues-receipt.jpg",0)]),
  card("California Advanced Lighting Controls Technical Program","Complete","green","CALCTP · LA Electrical Training Trust · Instructor Kevin Coke","Completed Jul 31, 2025",[("View certificate","guides/calctp-certificate.jpg",0)]),
 ]),
 section("gauge","Instrumentation & fiber optics",[
  card("Instrumentation Calibration Technician","Active","green","Electrical Training Alliance · EPRI STE IC.04.01","Aug 2024 – Aug 2027",[("Verify",ETA,1)],"On the Candidates tab, search: Quach"),
- card("Electrical & Instrumentation Technologist, Grade 1","Active","green","California Water Environment Association (CWEA)","Dec 2026 – Dec 2027"),
+ card("Electrical & Instrumentation Technologist, Grade 1","Active","green","California Water Environment Association (CWEA)","Dec 2026 – Dec 2027",[("E/I study binder","guides/ei-technician-binder.pdf",0)],"My study binder for CWEA E/I Grades 1–2 and ISA CCST Levels 1–2 is under Books & field guides."),
  card("Certified Fiber Optic Technician (CFOT)","Active","green","The Fiber Optic Association (FOA)","Jun 2025 – Jun 2028",[("Verify credential","https://bcert.me/sqhrsqzyg",1)]),
  card("Certified Control Systems Technician (CCST)","Planned","gray","International Society of Automation (ISA)"),
 ]),
@@ -135,6 +135,7 @@ def sheet(title,sub,href):
 SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px;align-self:flex-start">
 <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Books &amp; field guides</h2>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Study books and field references I have compiled. Licenses are listed on each book.</p>
+{guide("E/I Technician Binder: Electrical & Instrumentation","Instrumentation reference and exam binder for CWEA E/I Grades 1–2 and ISA CCST Levels 1–2: safety and codes, measurement and calibration, process control and tuning, final control elements, motors and drives.","Complete",pdfmeta("guides/ei-technician-binder.pdf"),"guides/ei-technician-binder.pdf")}
 {guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems.","Draft","406 pages · 2.6 MB · CC BY-NC-SA 4.0","guides/conduit-bending.pdf")}
 {guide("Lessons In Electric Circuits, Vol. III: Semiconductors","Completed and condensed edition of Tony R. Kuphaldt's text, with missing sections written and worked examples added.","Draft","191 pages · 1.1 MB · CC BY 4.0","guides/liec-vol3-semiconductors.pdf")}
 {guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")}
@@ -150,10 +151,13 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 {h2("quickref",'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',"Quick reference sheets")}
 {sdoc("Grounding Electrode System","Grounding and bonding at the main service and a separately derived system, per 2023 NEC / 2025 CEC. Redrawn as a clean landscape sheet.","guides/grounding-electrode-system.pdf","11 × 8.5 in")}
 {sdoc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in")}
+{sdoc("Surveying Conversion Factors & Constants","Length, area, volume, angle, mass and speed conversions, plus GPS and ellipsoid constants.","guides/surveying-conversions-constants.pdf")}
+{sdoc("Trigonometric Formulas for Solving Triangles","Right and oblique triangle formulas, trig functions as lengths on the unit circle, and the trig-identity hexagon. After Wolf & Ghilani, Appendix E.","guides/surveying-triangle-formulas.pdf")}
+{sdoc("Circular Segments in Surveying","Sector minus triangle equals segment: areas of parcels with curved boundaries, with worked examples.","guides/circular-segments-surveying.pdf")}
 {sdoc("Decimal Feet to Inches","Dial chart: hundredths of a foot on the outer ring, inches on the inner ring. 0.01 ft ≈ 1/8 in.","guides/decimal-feet-to-inches.pdf")}
 <article style="background:#1C2430;color:#FFFFFF;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
 <h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">More study notes</h3>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#DCE3EC">Biochemistry, languages, writing and memory aids I have made for my own study.</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#DCE3EC">Mathematics, biochemistry, languages, writing and memory aids I have made for my own study.</p>
 <div style="padding-top:4px"><a href="notes.html" style="{BTN_LIGHT};background:#FFFFFF;border-color:#FFFFFF">Open study notes</a></div>
 </article>
 <h2 id="cards" style="margin:16px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Wallet field cards</h2>
@@ -197,6 +201,8 @@ page=f'''<!doctype html>
 <a href="#tables" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Tables &amp; calculators</a>
 <a href="#cards" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Wallet field cards</a>
 <a href="notes.html" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Study notes</a>
+<a href="https://www.linkedin.com/in/allen-quach-95131b432/" target="_blank" rel="noopener" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">LinkedIn</a>
+<a href="guides/allen-quach-resume.pdf" target="_blank" rel="noopener" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Résumé</a>
 </div>
 </div>
 </header>
@@ -223,7 +229,17 @@ def nsec(id_,icon,name,intro,cards):
     return f"""<section style="display:flex;flex-direction:column;gap:16px">{h2(id_,icon,name,False)}
 <p style="margin:0;font-size:14px;line-height:1.5;color:#4A5565">{E(intro)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">{"".join(cards)}{'<div aria-hidden="true" style="flex:1 1 280px"></div>'*(3-len(cards)%3 if len(cards)%3 else 0)}</div></section>"""
+SIGMA='<path d="M18 4H6l6 8-6 8h12"/>'
 NS=[
+nsec("math",SIGMA,"Mathematics","Engineering math guides with worked examples and common traps.",[
+ doc("Linear Algebra: A Deep Dive","Picture first, then vocabulary, procedure and boxed worked examples, with the usual traps.","notes/linear-algebra-deep-dive.pdf"),
+ doc("Linear Algebra, Made Physical","Linear algebra taught through quantum mechanics and the experiments that confirmed it: bases, projections, eigenvalues, Hermitian and unitary matrices.","notes/linear-algebra-made-physical.pdf"),
+ doc("Vector Calculus: A Working Guide","What each operator measures, the equation sheet, worked problems and traps; the big theorems as one idea.","notes/vector-calculus.pdf"),
+ doc("Differential Equations: A Deep Dive","Methods, pictures and worked examples, starting from the capacitor equation, and where people lose points.","notes/differential-equations.pdf"),
+ doc("Laplace and Inverse Laplace Transforms","Turn a function of time into algebra in s, solve there and come back, with RLC, RC and RL circuit sections.","notes/laplace-transforms.pdf","duplex color"),
+ doc("Integration by Parts","The formula, choosing u, the DI (tabular) method and the other shortcuts.","notes/integration-by-parts.pdf"),
+ doc("Alternative Methods in Mathematics","Shortcuts classrooms often skip, from Algebra II through multivariable calculus.","notes/alternative-math-methods.pdf"),
+]),
 nsec("bio",FLASK,"Biochemistry & chemistry","Pre-med and organic chemistry memorization sheets.",[
  doc("Metabolic Pathways","Structure after every step: glycolysis, citric acid cycle and more, with enzyme, cofactors and reaction type on each card.","notes/metabolic-pathways.pdf"),
  doc("More Metabolic Pathways","The rest of a Lehninger-style course, plus pathways that come back in physiology, pharmacology and boards.","notes/more-metabolic-pathways.pdf"),
@@ -247,6 +263,7 @@ nsec("writing",PEN,"Writing & rhetoric","How classical and French schooling teac
 nsec("misc",BULB,"Memory aids & misc","Odds and ends.",[
  doc("Morse Code Cards","Cut-out flash cards in Koch order for learning by sound.","notes/morse-code-cards.pdf"),
  doc("NATO Phonetic Alphabet","A four-scene story mnemonic for Alfa through Zulu.","notes/nato-alphabet-story.pdf"),
+ doc("Misleading Names","Terms in math, statistics, physics, electricity, chemistry, biology and earth science whose names point the wrong way.","notes/misleading-names.pdf"),
 ]),
 ]
 npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications</title>','<title>Allen Quach — Study Notes</title>')+f"""<header style="background:#1C2430;color:#FFFFFF;padding:40px 24px 32px">
