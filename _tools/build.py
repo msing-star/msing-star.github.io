@@ -98,7 +98,8 @@ def guide(title,sub,status,meta,href):
 <div style="padding-top:4px"><a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open PDF</a></div>
 </article>'''
 
-ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+ROOT=os.environ.get('SITE_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 def pdfmeta(href,extra=''):
     f=os.path.join(ROOT,href); kb=os.path.getsize(f)/1024
     try:
@@ -220,8 +221,9 @@ page=f'''<!doctype html>
 </body>
 </html>
 '''
-import os; open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html'),'w').write(page)
-print(len(page))
+if __name__=='__main__':
+    open(os.path.join(OUT,'index.html'),'w').write(page)
+    print(len(page))
 
 BOOK='<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>'
 FLASK='<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/><path d="M7 15h10"/>'
@@ -288,4 +290,5 @@ npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications<
 <footer style="border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Made for my own study; check against your course materials. Last updated December 2026.</footer>
 </main></div></body></html>
 """
-open(os.path.join(ROOT,'notes.html'),'w').write(npage)
+if __name__=='__main__':
+    open(os.path.join(OUT,'notes.html'),'w').write(npage)
