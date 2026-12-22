@@ -145,6 +145,19 @@ HB8=soon("Cross-Connection Control Assemblies","Field notes on backflow preventi
 HB9=soon("Lighting Controls Field Manual","Commissioning and troubleshooting notes for advanced lighting controls, built from CALCTP training and manufacturer guides.")
 HB10=guide('Measurement Uncertainty: Methods & Worked Examples',"31 techniques from Possolo & Meija's Measurement Uncertainty: A Reintroduction, each worked on the book's own data: propagation, Monte Carlo, calibration curves, comparisons, Bayesian and consensus methods.","Complete",pdfmeta('guides/measurement-uncertainty.pdf','CC BY-SA 4.0'),'guides/measurement-uncertainty.pdf')
 HB11=guide("The Fundamentals of Control Theory: Study Guide","Companion to Brian Douglas's book: the control problem, open vs. closed loop, transfer functions from impulse response and Laplace, and block diagram algebra.","Complete",pdfmeta("guides/control-theory-study-guide.pdf"),"guides/control-theory-study-guide.pdf")
+SEARCH_STYLE="width:100%;max-width:520px;min-height:44px;box-sizing:border-box;padding:0 14px;border-radius:6px;border:1px solid #6B7A8F;background:#FFFFFF;color:#1C2430;font:inherit;font-size:15px"
+SEARCH_FORM=f'<form action="notes.html" method="get" role="search" style="margin-top:8px"><label for="q" style="position:absolute;left:-9999px">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library: e.g. conduit, chlorine, Laplace" style="{SEARCH_STYLE}"></form>'
+SEARCH_BOX=f'<div role="search" style="margin-top:8px"><label for="q" style="position:absolute;left:-9999px">Search guides</label><input id="q" type="search" autocomplete="off" placeholder="Search guides: e.g. conduit, chlorine, Laplace" style="{SEARCH_STYLE}"><p id="qcount" aria-live="polite" style="margin:8px 0 0;font-size:13px;color:#C9D3E0"></p></div>'
+SEARCH_JS="""<script>
+(function(){var q=document.getElementById('q'),c=document.getElementById('qcount');if(!q)return;
+var secs=[].slice.call(document.querySelectorAll('main section'));
+function run(){var t=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0,tot=0;
+secs.forEach(function(s){var v=0;[].slice.call(s.querySelectorAll('article')).forEach(function(a){tot++;var x=(a.textContent+' '+(a.getAttribute('data-k')||'')).toLowerCase();var ok=t.every(function(w){return x.indexOf(w)>=0});a.style.display=ok?'':'none';if(ok)v++});n+=v;s.style.display=v?'':'none'});
+c.textContent=t.length?(n?n+' of '+tot+' guides match':'No guides match \\u201c'+q.value+'\\u201d'):'';}
+try{var u=new URLSearchParams(location.search).get('q');if(u){q.value=u}}catch(e){}
+q.addEventListener('input',run);run();})();
+</script>"""
+
 SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px;align-self:flex-start">
 <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Books &amp; field guides</h2>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Books I have compiled from my coursework and credentials. Licenses are listed on each book.</p>
@@ -210,6 +223,7 @@ page=f'''<!doctype html>
 <a href="https://www.linkedin.com/in/allen-quach-95131b432/" target="_blank" rel="noopener" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">LinkedIn</a>
 <a href="guides/allen-quach-resume.pdf" target="_blank" rel="noopener" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Résumé</a>
 </div>
+{SEARCH_FORM}
 </div>
 </header>
 <div style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-wrap:wrap;gap:40px 32px;align-items:flex-start">
@@ -238,6 +252,27 @@ def nsec(id_,icon,name,intro,cards):
     return f"""<section style="display:flex;flex-direction:column;gap:16px">{h2(id_,icon,name,False)}
 <p style="margin:0;font-size:14px;line-height:1.5;color:#4A5565">{E(intro)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">{"".join(cards)}{'<div aria-hidden="true" style="flex:1 1 280px"></div>'*(3-len(cards)%3 if len(cards)%3 else 0)}</div></section>"""
+def pdfkw(href):
+    """Search keywords for a card: the PDF's bookmark titles, plus opening text when it has few."""
+    import pypdf,re as _re
+    try:
+        r=pypdf.PdfReader(os.path.join(ROOT,href)); out=[]
+        def walk(o):
+            for x in o:
+                if isinstance(x,list): walk(x)
+                else: out.append(str(getattr(x,'title','')))
+        walk(r.outline)
+        k=' '.join(out)
+        if len(k)<300:
+            k+=' '+' '.join((r.pages[i].extract_text() or '') for i in range(min(2,len(r.pages))))
+        return _re.sub(r'\s+',' ',k).strip()[:3000]
+    except Exception: return ''
+def addkw(html):
+    import re as _re
+    def f(m):
+        a=m.group(0); h=_re.search(r'href="((?:guides|notes)/[^"]+\.pdf)"',a)
+        return a if not h else a.replace('<article ','<article data-k="'+E(pdfkw(h.group(1)))+'" ',1)
+    return _re.sub(r'<article\b.*?</article>',f,html,flags=_re.S)
 SIGMA='<path d="M18 4H6l6 8-6 8h12"/>'
 BOLT='<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
 HAT='<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/>'
@@ -340,6 +375,7 @@ nsec("misc",BULB,"Memory aids & misc","Odds and ends.",[
  doc("Misleading Names","Terms in math, statistics, physics, electricity, chemistry, biology and earth science whose names point the wrong way.","notes/misleading-names.pdf"),
 ]),
 ]
+NS=[addkw(x) for x in NS]
 npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications</title>','<title>Allen Quach — Field Library</title>')+f"""<header style="background:#1C2430;color:#FFFFFF;padding:40px 24px 32px">
 <div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
 <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#C9D3E0">Field library</div>
@@ -347,11 +383,12 @@ npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications<
 <p style="margin:0;font-size:17px;line-height:1.5;color:#DCE3EC">Trade books, quick-reference sheets and jobsite field notes, plus study guides in math, science, languages and writing.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">
 <a href="index.html" style="{BTNH};background:#FFFFFF;color:#1C2430">← Certifications</a>
-</div></div></header>
+</div>
+{SEARCH_BOX}</div></header>
 <main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
 {"".join(NS)}
 <footer style="border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Made for my own study; check against your course materials. Last updated December 2026.</footer>
-</main></div></body></html>
+</main>{SEARCH_JS}</div></body></html>
 """
 if __name__=='__main__':
     open(os.path.join(OUT,'notes.html'),'w').write(npage)
