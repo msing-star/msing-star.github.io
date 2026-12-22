@@ -10,32 +10,35 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      TOKEN: ${{ secrets.MIRROR_TOKEN }}
+      KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
       REPO: ${{ secrets.MIRROR_REPO }}
-      AUTHOR_NAME: ${{ secrets.MIRROR_AUTHOR_NAME }}
-      AUTHOR_EMAIL: ${{ secrets.MIRROR_AUTHOR_EMAIL }}
     steps:
       - name: Skip until configured
-        if: env.TOKEN == '' || env.REPO == '' || env.AUTHOR_NAME == '' || env.AUTHOR_EMAIL == ''
+        if: env.KEY == '' || env.REPO == ''
         run: echo "Secrets not set; nothing to do."
       - uses: actions/checkout@v4
-        if: env.TOKEN != '' && env.REPO != '' && env.AUTHOR_NAME != '' && env.AUTHOR_EMAIL != ''
+        if: env.KEY != '' && env.REPO != ''
       - uses: actions/setup-python@v5
-        if: env.TOKEN != '' && env.REPO != '' && env.AUTHOR_NAME != '' && env.AUTHOR_EMAIL != ''
+        if: env.KEY != '' && env.REPO != ''
         with:
           python-version: '3.12'
       - name: Build and check
-        if: env.TOKEN != '' && env.REPO != '' && env.AUTHOR_NAME != '' && env.AUTHOR_EMAIL != ''
+        if: env.KEY != '' && env.REPO != ''
         run: |
           pip install -q pypdf pymupdf
           python3 -W ignore _tools/build_anon.py "$RUNNER_TEMP/out"
       - name: Publish
-        if: env.TOKEN != '' && env.REPO != '' && env.AUTHOR_NAME != '' && env.AUTHOR_EMAIL != ''
+        if: env.KEY != '' && env.REPO != ''
         run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/key"
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
           cd "$RUNNER_TEMP/out"
           git init -q -b main
-          git -c user.name="$AUTHOR_NAME" -c user.email="$AUTHOR_EMAIL" add -A
-          GIT_AUTHOR_DATE="$(date -u +%Y-%m-%dT00:00:00Z)" GIT_COMMITTER_DATE="$(date -u +%Y-%m-%dT00:00:00Z)" \
-            git -c user.name="$AUTHOR_NAME" -c user.email="$AUTHOR_EMAIL" commit -q -m "Update library"
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" main > /dev/null 2>&1
+          git add -A
+          D="$(date -u +%Y-%m-%dT00:00:00Z)"
+          GIT_AUTHOR_DATE="$D" GIT_COMMITTER_DATE="$D" \
+            git -c user.name="Field Library" -c user.email="library@noreply.invalid" commit -q -m "Update library"
+          git push -q -f "git@github.com:${REPO}.git" main > /dev/null 2>&1
+          rm -f "$RUNNER_TEMP/key"
           echo "published"
