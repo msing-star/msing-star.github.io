@@ -145,7 +145,7 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 {guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")}
 {guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")}
 {guide("Where the Numbers Come From: Pipe Fabricator's Blue Book & Pipefitters Handbook","Theory companion to Graves' Blue Book and Lindsey's Pipefitters Handbook. Part I derives Graves' ordinate tables (tees, laterals, dummy legs, miters, elbow cuts, plate holes); Part II covers Lindsey's bending, offsets, crossovers, brackets, branches and reducers. Every number checked against both books. Ends with a formula card, the route-surveying curve that underlies both trades, a surveying–pipefitting–conduit glossary and a conduit comparison.","Complete",pdfmeta('guides/pipe-fabricators-blue-book-companion.pdf'),'guides/pipe-fabricators-blue-book-companion.pdf')}
-{guide("Geometrical Problems for Sheet Metal Pattern Work, Part 1","Kittredge's 1917 bench constructions, rewritten and redrawn: parallels and perpendiculars, dividing lines and angles, finding centers and radii of arcs, and measuring curves. Problems 1–22, every number checked.","In progress",pdfmeta("guides/geometrical-problems-part-1.pdf","after Kittredge, 1917"),"guides/geometrical-problems-part-1.pdf")}
+{guide("Geometrical Problems for Sheet Metal Pattern Work","Kittredge's 1917 Chapter IV, complete: rewritten and every figure redrawn. Lines, angles, arcs and circles; regular polygons by compass, triangle and protractor; true and approximate ellipses, arch joints, volutes, spirals and scrolls. Problems 1–85, every number checked by calculation.","Complete",pdfmeta("guides/geometrical-problems-chapter-iv.pdf","after Kittredge, 1917"),"guides/geometrical-problems-chapter-iv.pdf")}
 {guide('Welding Symbols: Reading the AWS A2.4 System','Every welding symbol from the class deck redrawn and explained, plus what the deck leaves out: finishing letters, sequence of operations, unequal-leg fillets and NDE symbols.',"Complete",pdfmeta('guides/welding-symbols-guide.pdf'),'guides/welding-symbols-guide.pdf')}
 {guide("Field Guide: Which Phase or Leg Is This Circuit On?","Two quick methods for finding a panel circuit's phase without dividing: the digit-sum method for 3-phase panels (with a speed drill for circuits 43–84) and the last-digit flip for 120/240 V split-phase panels.","Complete",pdfmeta("guides/panel-phase-field-guide.pdf"),"guides/panel-phase-field-guide.pdf")}
 {guide("Transformers: Review Key Explained & Bank Connections","26 review questions answered from the ground up (grounding, delta/wye, harmonics, K-rated, autotransformers, buck-boost, control transformers, PTs, CTs, Variacs), then reading a bank drawing as delta or wye and making each connection safely.","Complete",pdfmeta("guides/transformer-review-and-bank-connections.pdf"),"guides/transformer-review-and-bank-connections.pdf")}
@@ -235,7 +235,35 @@ def nsec(id_,icon,name,intro,cards):
 <p style="margin:0;font-size:14px;line-height:1.5;color:#4A5565">{E(intro)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">{"".join(cards)}{'<div aria-hidden="true" style="flex:1 1 280px"></div>'*(3-len(cards)%3 if len(cards)%3 else 0)}</div></section>"""
 SIGMA='<path d="M18 4H6l6 8-6 8h12"/>'
+HAT='<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/>'
+HOOK='<path d="M12 2v9"/><path d="M12 11a4 4 0 1 1-4 4"/><path d="M9 2h6"/>'
 NS=[
+nsec("field",HAT,"Field notes: construction & electrical","Short illustrated guides from the jobsite: contracts and drawings, equipment rooms, block walls and layout.",[
+ doc("AIA A201: General Conditions, A Field Guide","The 2017 general conditions in plain words: who does what, changes, claims, payment and closeout. A study aid, not legal advice.","notes/aia-a201-guide.pdf"),
+ doc("Reading Blueprints","How a drawing set is organized, then how to read the sheets, symbols and schedules an electrician needs.","notes/blueprint-guide.pdf"),
+ doc("Scheduling & the Critical Path","The longest chain of work sets the finish date; everything else has float. How to find it and read a schedule.","notes/scheduling-critical-path.pdf"),
+ doc("Delta vs. Wye Transformers","The same three windings connected end to end or to a neutral, and what each connection means for voltages and loads.","notes/delta-wye-transformers.pdf"),
+ doc("ATS Operating Instructions","Running an automatic transfer switch with a standby generator: normal, test and emergency operation.","notes/ats-operating-instructions.pdf"),
+ doc("Generator & Transfer Switch Rooms (Los Angeles)","The electrician's side of a generator room in the City of Los Angeles: agencies, room rules, fuel and air-quality permits.","notes/generator-transfer-switch-rooms-la.pdf"),
+ doc("Fire Riser & Fire Pump Rooms (Los Angeles)","What the electrician runs to a fire riser or fire pump room, where it goes and what inspectors look for.","notes/fire-riser-fire-pump-rooms-la.pdf"),
+ doc("Elevator Machine Room Electrical (Los Angeles)","Power, lights, shunt trip and fire alarm for an elevator machine room, and who signs off inside and outside the city.","notes/elevator-machine-room-la.pdf"),
+ doc("Stub-Up Layout for Block Walls","Setting conduit in the slab before the first block goes down, so every stub lands in a cell.","notes/stub-up-layout-block-walls.pdf"),
+ doc("Conduit in Block Walls","From under the slab, up the cells and past the horizontal rebar.","notes/conduit-in-block-walls.pdf"),
+ doc("Boxes in Block Walls","Box depth, cutting, grout and course lines.","notes/boxes-in-block-walls.pdf"),
+ doc("Laying Block (Los Angeles)","From bare footing to a grouted, tooled wall, with City of Los Angeles requirements.","notes/laying-block-la.pdf"),
+ doc("Differential Leveling","Setting up and leveling the instrument, then running a level loop and closing it.","notes/differential-leveling.pdf"),
+ doc("Reading the Grade Rod","The rod face decoded: feet, tenths and hundredths, and reading it fast.","notes/grade-rod-reading.pdf"),
+ doc("3-4-5 Layout","Squaring a corner with the 3-4-5 triangle, and why marks, string and tape make it feel off.","notes/three-four-five-layout.pdf"),
+ doc("The Speed Square & Rafter Cuts","One triangle, five scales and a pitch number, then the plumb and seat cuts.","notes/speed-square-rafter-cuts.pdf"),
+]),
+nsec("rigging",HOOK,"Rigging, equipment & driving","Hand signals, knots, straps and the machines you end up running on a jobsite.",[
+ doc("Rigger & Crane Hand Signals","The standard signals on one sheet, per OSHA 1926 Subpart CC and ASME B30.5.","notes/rigger-hand-signals.pdf"),
+ doc("Six Knots","Six working knots and when to use each. The right knot is the one whose failure you can live with.","notes/six-knots.pdf"),
+ doc("Ratchet Straps","How to use them, then every trick worth knowing.","notes/ratchet-straps.pdf"),
+ doc("Sit-Down Forklift, Clutch Included","Controls, pre-use checks and driving a sit-down forklift, including clutch models.","notes/forklift-with-clutch.pdf"),
+ doc("Driving Stick Shift","Pedals first, then starting, shifting, hills and stopping.","notes/driving-stick-shift.pdf"),
+ doc("Jump-Starting a Battery","The cable sequence, then the checks before and after.","notes/jump-start-battery.pdf"),
+]),
 nsec("math",SIGMA,"Mathematics","Engineering math guides with worked examples and common traps.",[
  doc("Linear Algebra: A Deep Dive","Picture first, then vocabulary, procedure and boxed worked examples, with the usual traps.","notes/linear-algebra-deep-dive.pdf"),
  doc("Linear Algebra, Made Physical","Linear algebra taught through quantum mechanics and the experiments that confirmed it: bases, projections, eigenvalues, Hermitian and unitary matrices.","notes/linear-algebra-made-physical.pdf"),
@@ -281,7 +309,7 @@ npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications<
 <div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
 <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#C9D3E0">Study notes</div>
 <h1 style="margin:0;font-size:36px;line-height:1.1;font-weight:700">Allen Quach</h1>
-<p style="margin:0;font-size:17px;line-height:1.5;color:#DCE3EC">Printable sheets and guides from my own study, outside the trade.</p>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#DCE3EC">Printable sheets and guides from my own study: jobsite field notes, plus math, science, languages and writing.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">
 <a href="index.html" style="{BTNH};background:#FFFFFF;color:#1C2430">← Certifications</a>
 </div></div></header>
