@@ -275,6 +275,7 @@ def addkw(html):
     return _re.sub(r'<article\b.*?</article>',f,html,flags=_re.S)
 SIGMA='<path d="M18 4H6l6 8-6 8h12"/>'
 BOLT='<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
+SHOVEL='<path d="M14 3l7 7M17.5 6.5l-8 8"/><path d="M9.5 14.5l-4 1-2.5 5.5 5.5-2.5 1-4"/>'
 HAT='<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/>'
 HOOK='<path d="M12 2v9"/><path d="M12 11a4 4 0 1 1-4 4"/><path d="M9 2h6"/>'
 NS=[
@@ -301,14 +302,23 @@ nsec("quickref",SHEET,"Quick reference sheets","One- and two-page sheets to prin
  doc("Circular Segments in Surveying","Sector minus triangle equals segment: areas of parcels with curved boundaries, with worked examples.","guides/circular-segments-surveying.pdf"),
  doc("Decimal Feet to Inches","Dial chart: hundredths of a foot on the outer ring, inches on the inner ring. 0.01 ft ≈ 1/8 in.","guides/decimal-feet-to-inches.pdf"),
 ]),
-nsec("civil",HAT,"General & civil construction","Contracts, drawings and scheduling, plus masonry, surveying and layout on the jobsite.",[
+nsec("civil",HAT,"General & civil construction","Contracts, drawings and scheduling.",[
  doc("AIA A201: General Conditions, A Field Guide","The 2017 general conditions in plain words: who does what, changes, claims, payment and closeout. A study aid, not legal advice.","notes/aia-a201-guide.pdf"),
  doc("Reading Blueprints","How a drawing set is organized, then how to read the sheets, symbols and schedules an electrician needs.","notes/blueprint-guide.pdf"),
  doc("Scheduling & the Critical Path","The longest chain of work sets the finish date; everything else has float. How to find it and read a schedule.","notes/scheduling-critical-path.pdf"),
- doc("Laying Block (Los Angeles)","From bare footing to a grouted, tooled wall, with City of Los Angeles requirements.","notes/laying-block-la.pdf"),
+]),
+nsec("site",SHOVEL,"Site work & labor","Layout, surveying, trenching, rebar, block and vaults, and the hand tools that move material all day.",[
+ doc("String Layout with Batter Boards","Absolute beginner guide, steps numbered: batter boards, string lines, squaring with 3-4-5, and the diagonal check.","notes/string-layout-batter-boards.pdf"),
+ doc("3-4-5 Layout","Squaring a corner with the 3-4-5 triangle, and why marks, string and tape make it feel off.","notes/three-four-five-layout.pdf"),
  doc("Differential Leveling","Setting up and leveling the instrument, then running a level loop and closing it.","notes/differential-leveling.pdf"),
  doc("Reading the Grade Rod","The rod face decoded: feet, tenths and hundredths, and reading it fast.","notes/grade-rod-reading.pdf"),
- doc("3-4-5 Layout","Squaring a corner with the 3-4-5 triangle, and why marks, string and tape make it feel off.","notes/three-four-five-layout.pdf"),
+ doc("Trench Shoring","When a trench needs protection, sloping, benching, shields and hydraulic shoring in detail, and why walls fail. OSHA 1926 Subpart P.","notes/trench-shoring.pdf"),
+ doc("Shoveling All Day","Prolonged shovel use the laborer and landscaper way: five rules, small bites, the thigh fulcrum, and why twist is the expensive part.","notes/shoveling-all-day.pdf"),
+ doc("The Wheelbarrow, End to End","Choosing, assembling and loading by weight, then lifting, pushing, slopes and dumping, plus what rides on it for each job.","notes/wheelbarrow.pdf"),
+ doc("Tying Rebar","Snap, wrap-and-snap, saddle and figure-eight ties hand by hand, which crossings to tie, and building rhythm.","notes/rebar-tying.pdf"),
+ doc("Laying Block (Los Angeles)","From bare footing to a grouted, tooled wall, with City of Los Angeles requirements.","notes/laying-block-la.pdf"),
+ doc("Laying Out Vaults & Manholes","Corners and offsets, spray, shooting grade, EMT reference pins, bedding rock, and dropping the structure on its strings.","notes/vault-manhole-layout.pdf"),
+ doc("Finishing the Vault Interior","Clean, ground rod, dry pack the entries, pull and dress conductors, rack on strut with ceramic insulators, and bond everything, lid included.","notes/vault-finishing.pdf"),
  doc("The Speed Square & Rafter Cuts","One triangle, five scales and a pitch number, then the plumb and seat cuts.","notes/speed-square-rafter-cuts.pdf"),
 ]),
 nsec("electrical",BOLT,"Electrical construction","Transformers and standby power, equipment rooms in the City of Los Angeles, and electrical work in block walls.",[
@@ -320,6 +330,7 @@ nsec("electrical",BOLT,"Electrical construction","Transformers and standby power
  doc("Stub-Up Layout for Block Walls","Setting conduit in the slab before the first block goes down, so every stub lands in a cell.","notes/stub-up-layout-block-walls.pdf"),
  doc("Conduit in Block Walls","From under the slab, up the cells and past the horizontal rebar.","notes/conduit-in-block-walls.pdf"),
  doc("Boxes in Block Walls","Box depth, cutting, grout and course lines.","notes/boxes-in-block-walls.pdf"),
+ doc("Driving Ground Rods: Four Methods","Sledge, battery rotary hammer, corded rotary on a generator, and a 90 lb pneumatic: force, energy, heat and when each one times out.","notes/ground-rod-driving.pdf"),
  flex(guide("Field Guide: Which Phase or Leg Is This Circuit On?","Two quick methods for finding a panel circuit's phase without dividing: the digit-sum method for 3-phase panels (with a speed drill for circuits 43–84) and the last-digit flip for 120/240 V split-phase panels.","Complete",pdfmeta("guides/panel-phase-field-guide.pdf"),"guides/panel-phase-field-guide.pdf")),
  flex(guide("Transformers: Review Key Explained & Bank Connections","26 review questions answered from the ground up (grounding, delta/wye, harmonics, K-rated, autotransformers, buck-boost, control transformers, PTs, CTs, Variacs), then reading a bank drawing as delta or wye and making each connection safely.","Complete",pdfmeta("guides/transformer-review-and-bank-connections.pdf"),"guides/transformer-review-and-bank-connections.pdf")),
  flex(guide("LADBS Best Practices: Pre-Inspection Walk & Six Hold Points","A rough-in walk before the inspector arrives (raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm), then six hold points from underground to final, built from the 2023 LADBS correction list.","Complete",pdfmeta("guides/ladbs-pre-inspection-and-hold-points.pdf"),"guides/ladbs-pre-inspection-and-hold-points.pdf")),
