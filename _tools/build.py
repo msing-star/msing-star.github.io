@@ -149,10 +149,10 @@ SEARCH_STYLE="width:100%;max-width:520px;min-height:44px;box-sizing:border-box;p
 SEARCH_FORM=f'<form action="notes.html" method="get" role="search" style="margin-top:8px"><label for="q" style="position:absolute;left:-9999px">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library: e.g. conduit, chlorine, Laplace" style="{SEARCH_STYLE}"></form>'
 SEARCH_BOX=f'<div role="search" style="margin-top:8px"><label for="q" style="position:absolute;left:-9999px">Search guides</label><input id="q" type="search" autocomplete="off" placeholder="Search guides: e.g. conduit, chlorine, Laplace" style="{SEARCH_STYLE}"><p id="qcount" aria-live="polite" style="margin:8px 0 0;font-size:13px;color:#C9D3E0"></p></div>'
 SEARCH_JS="""<script>
-(function(){var q=document.getElementById('q'),c=document.getElementById('qcount');if(!q)return;
+(function(){var q=document.getElementById('q'),c=document.getElementById('qcount');if(!q)return;document.head.insertAdjacentHTML('beforeend','<style>.qh{display:none!important}</style>');
 var secs=[].slice.call(document.querySelectorAll('main section'));
 function run(){var t=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0,tot=0;
-secs.forEach(function(s){var v=0;[].slice.call(s.querySelectorAll('article')).forEach(function(a){tot++;var x=(a.textContent+' '+(a.getAttribute('data-k')||'')).toLowerCase();var ok=t.every(function(w){return x.indexOf(w)>=0});a.style.display=ok?'':'none';if(ok)v++});n+=v;s.style.display=v?'':'none'});
+secs.forEach(function(s){var v=0;[].slice.call(s.querySelectorAll('article')).forEach(function(a){tot++;var x=(a.textContent+' '+(a.getAttribute('data-k')||'')).toLowerCase();var ok=t.every(function(w){return x.indexOf(w)>=0});a.classList.toggle('qh',!ok);if(ok)v++});n+=v;s.classList.toggle('qh',!v)});
 c.textContent=t.length?(n?n+' of '+tot+' guides match':'No guides match \\u201c'+q.value+'\\u201d'):'';}
 try{var u=new URLSearchParams(location.search).get('q');if(u){q.value=u}}catch(e){}
 q.addEventListener('input',run);run();})();

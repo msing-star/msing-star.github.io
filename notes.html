@@ -421,10 +421,10 @@
 </article><div aria-hidden="true" style="flex:1 1 280px"></div><div aria-hidden="true" style="flex:1 1 280px"></div></div></section>
 <footer style="border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Made for my own study; check against your course materials. Last updated December 2026.</footer>
 </main><script>
-(function(){var q=document.getElementById('q'),c=document.getElementById('qcount');if(!q)return;
+(function(){var q=document.getElementById('q'),c=document.getElementById('qcount');if(!q)return;document.head.insertAdjacentHTML('beforeend','<style>.qh{display:none!important}</style>');
 var secs=[].slice.call(document.querySelectorAll('main section'));
 function run(){var t=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),n=0,tot=0;
-secs.forEach(function(s){var v=0;[].slice.call(s.querySelectorAll('article')).forEach(function(a){tot++;var x=(a.textContent+' '+(a.getAttribute('data-k')||'')).toLowerCase();var ok=t.every(function(w){return x.indexOf(w)>=0});a.style.display=ok?'':'none';if(ok)v++});n+=v;s.style.display=v?'':'none'});
+secs.forEach(function(s){var v=0;[].slice.call(s.querySelectorAll('article')).forEach(function(a){tot++;var x=(a.textContent+' '+(a.getAttribute('data-k')||'')).toLowerCase();var ok=t.every(function(w){return x.indexOf(w)>=0});a.classList.toggle('qh',!ok);if(ok)v++});n+=v;s.classList.toggle('qh',!v)});
 c.textContent=t.length?(n?n+' of '+tot+' guides match':'No guides match \u201c'+q.value+'\u201d'):'';}
 try{var u=new URLSearchParams(location.search).get('q');if(u){q.value=u}}catch(e){}
 q.addEventListener('input',run);run();})();
