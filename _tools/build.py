@@ -303,6 +303,7 @@ nsec("writing",PEN,"Writing & rhetoric","How classical and French schooling teac
  doc("French School Essay Methods, Translated","Dissertation, commentaire, explication linéaire and contraction, from Eduscol guidance and teacher handouts.","notes/french-school-essay-methods.pdf","2nd edition"),
 ]),
 nsec("misc",BULB,"Memory aids & misc","Odds and ends.",[
+ doc("Kettlebell Field Guide","Core, posture and shoulder strength for overhead work: 15 moves ranked, form cues, safety notes for the back and rotator cuff, and a 3-day week.","notes/kettlebell-field-guide.pdf"),
  doc("Morse Code Cards","Cut-out flash cards in Koch order for learning by sound.","notes/morse-code-cards.pdf"),
  doc("NATO Phonetic Alphabet","A four-scene story mnemonic for Alfa through Zulu.","notes/nato-alphabet-story.pdf"),
  doc("Misleading Names","Terms in math, statistics, physics, electricity, chemistry, biology and earth science whose names point the wrong way.","notes/misleading-names.pdf"),
