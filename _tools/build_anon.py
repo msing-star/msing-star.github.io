@@ -110,7 +110,7 @@ def main():
 <body>
 <div style="background:#F4F5F7;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1C2430;padding:0 0 48px;min-height:100vh">'''
 
-    def header(eyebrow, h1, lede, buttons):
+    def header(eyebrow, h1, lede, buttons, extra=''):
         btns = ''.join(f'<a href="{h}" style="{BTNH};' + ('background:#FFFFFF;color:#1C2430' if i == 0 else 'border:1px solid #6B7A8F;color:#FFFFFF') + f'">{l}</a>'
                        for i, (l, h) in enumerate(buttons))
         return f'''<header style="background:#1C2430;color:#FFFFFF;padding:48px 24px 40px">
@@ -119,14 +119,14 @@ def main():
 <h1 style="margin:0;font-size:40px;line-height:1.1;font-weight:700">{h1}</h1>
 <p style="margin:0;max-width:720px;font-size:17px;line-height:1.5;color:#DCE3EC">{lede}</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">{btns}</div>
-</div></header>'''
+{extra}</div></header>'''
 
     footer = f'<footer style="border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Shared for study. Check against the current code, your employer\'s procedures and your course materials. Updated {month}.</footer>'
 
     index = head.replace('{title}', 'Field Library') + header(
         'Field library', 'Field References &amp; Study Notes',
         'Books, field guides, quick-reference sheets and study notes for electrical, instrumentation, water, HVAC and pipe work. Free to read and print.',
-        [('Books &amp; field guides', '#guides'), ('Tables', '#tables'), ('Full library', 'notes.html'), ('Quick reference', 'notes.html#quickref')]
+        [('Books &amp; field guides', '#guides'), ('Tables', '#tables'), ('Full library', 'notes.html'), ('Quick reference', 'notes.html#quickref')], b.SEARCH_FORM
     ) + f'''<main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
 {side}
 {footer}
@@ -135,11 +135,11 @@ def main():
     notes = head.replace('{title}', 'Field Library — Full Library') + header(
         'Full library', 'The Full Library',
         'Trade books, quick-reference sheets and jobsite field notes, plus study guides in math, science, languages and writing.',
-        [('← Field library', 'index.html')]
+        [('← Field library', 'index.html')], b.SEARCH_BOX
     ) + f'''<main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
 {ns}
 {footer}
-</main></div></body></html>
+</main>{b.SEARCH_JS}</div></body></html>
 '''
     open(os.path.join(OUT, 'index.html'), 'w').write(index)
     open(os.path.join(OUT, 'notes.html'), 'w').write(notes)
