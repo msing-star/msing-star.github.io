@@ -135,34 +135,19 @@ def sheet(title,sub,href):
 </article>'''
 SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px;align-self:flex-start">
 <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Books &amp; field guides</h2>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Study books and field references I have compiled. Licenses are listed on each book.</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Books I have compiled from my coursework and credentials. Licenses are listed on each book.</p>
+{guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems.","Draft",pdfmeta("guides/conduit-bending.pdf","CC BY-NC-SA 4.0"),"guides/conduit-bending.pdf")}
 {guide("E/I Technician Binder: Electrical & Instrumentation","Instrumentation reference and exam binder for CWEA E/I Grades 1–2 and ISA CCST Levels 1–2: safety and codes, measurement and calibration, process control and tuning, final control elements, motors and drives.","Complete",pdfmeta("guides/ei-technician-binder.pdf"),"guides/ei-technician-binder.pdf")}
+{guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")}
+{guide("Lessons In Electric Circuits, Vol. III: Semiconductors","Completed and condensed edition of Tony R. Kuphaldt's text, with missing sections written and worked examples added.","Draft","191 pages · 1.1 MB · CC BY 4.0","guides/liec-vol3-semiconductors.pdf")}
+{guide('Welding Symbols: Reading the AWS A2.4 System','Every welding symbol from the class deck redrawn and explained, plus what the deck leaves out: finishing letters, sequence of operations, unequal-leg fillets and NDE symbols.',"Complete",pdfmeta('guides/welding-symbols-guide.pdf'),'guides/welding-symbols-guide.pdf')}
+<p style="margin:8px 0 0;font-size:13px;font-weight:600;color:#1C2430">Study companions I'm working from</p>
 {guide('Measurement Uncertainty: Methods & Worked Examples',"31 techniques from Possolo & Meija's Measurement Uncertainty: A Reintroduction, each worked on the book's own data: propagation, Monte Carlo, calibration curves, comparisons, Bayesian and consensus methods.","Complete",pdfmeta('guides/measurement-uncertainty.pdf','CC BY-SA 4.0'),'guides/measurement-uncertainty.pdf')}
 {guide("The Fundamentals of Control Theory: Study Guide","Companion to Brian Douglas's book: the control problem, open vs. closed loop, transfer functions from impulse response and Laplace, and block diagram algebra.","Complete",pdfmeta("guides/control-theory-study-guide.pdf"),"guides/control-theory-study-guide.pdf")}
-{guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems.","Draft",pdfmeta("guides/conduit-bending.pdf","CC BY-NC-SA 4.0"),"guides/conduit-bending.pdf")}
-{guide("Lessons In Electric Circuits, Vol. III: Semiconductors","Completed and condensed edition of Tony R. Kuphaldt's text, with missing sections written and worked examples added.","Draft","191 pages · 1.1 MB · CC BY 4.0","guides/liec-vol3-semiconductors.pdf")}
-{guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")}
-{guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")}
-{guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")}
-{guide("Where the Numbers Come From: Pipe Fabricator's Blue Book & Pipefitters Handbook","Theory companion to Graves' Blue Book and Lindsey's Pipefitters Handbook. Part I derives Graves' ordinate tables (tees, laterals, dummy legs, miters, elbow cuts, plate holes); Part II covers Lindsey's bending, offsets, crossovers, brackets, branches and reducers. Every number checked against both books. Ends with a formula card, the route-surveying curve that underlies both trades, a surveying–pipefitting–conduit glossary and a conduit comparison.","Complete",pdfmeta('guides/pipe-fabricators-blue-book-companion.pdf'),'guides/pipe-fabricators-blue-book-companion.pdf')}
-{guide("Geometrical Problems for Sheet Metal Pattern Work","Kittredge's 1917 Chapter IV, complete: rewritten and every figure redrawn. Lines, angles, arcs and circles; regular polygons by compass, triangle and protractor; true and approximate ellipses, arch joints, volutes, spirals and scrolls. Problems 1–85, every number checked by calculation.","Complete",pdfmeta("guides/geometrical-problems-chapter-iv.pdf","after Kittredge, 1917"),"guides/geometrical-problems-chapter-iv.pdf")}
-{guide('Welding Symbols: Reading the AWS A2.4 System','Every welding symbol from the class deck redrawn and explained, plus what the deck leaves out: finishing letters, sequence of operations, unequal-leg fillets and NDE symbols.',"Complete",pdfmeta('guides/welding-symbols-guide.pdf'),'guides/welding-symbols-guide.pdf')}
-{guide("Field Guide: Which Phase or Leg Is This Circuit On?","Two quick methods for finding a panel circuit's phase without dividing: the digit-sum method for 3-phase panels (with a speed drill for circuits 43–84) and the last-digit flip for 120/240 V split-phase panels.","Complete",pdfmeta("guides/panel-phase-field-guide.pdf"),"guides/panel-phase-field-guide.pdf")}
-{guide("Transformers: Review Key Explained & Bank Connections","26 review questions answered from the ground up (grounding, delta/wye, harmonics, K-rated, autotransformers, buck-boost, control transformers, PTs, CTs, Variacs), then reading a bank drawing as delta or wye and making each connection safely.","Complete",pdfmeta("guides/transformer-review-and-bank-connections.pdf"),"guides/transformer-review-and-bank-connections.pdf")}
-{guide("LADBS Best Practices: Pre-Inspection Walk & Six Hold Points","A rough-in walk before the inspector arrives (raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm), then six hold points from underground to final, built from the 2023 LADBS correction list.","Complete",pdfmeta("guides/ladbs-pre-inspection-and-hold-points.pdf"),"guides/ladbs-pre-inspection-and-hold-points.pdf")}
-{soon("Cross-Connection Control Assemblies","Field notes on backflow prevention for drinking water: RP, DC, PVB and SVB assemblies, how they work and how they are tested.")}
-{soon("Lighting Controls Field Manual","Commissioning and troubleshooting notes for advanced lighting controls, built from CALCTP training and manufacturer guides.")}
-{h2("quickref",'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',"Quick reference sheets")}
-{sdoc("Grounding Electrode System","Grounding and bonding at the main service and a separately derived system, per 2023 NEC / 2025 CEC. Redrawn as a clean landscape sheet.","guides/grounding-electrode-system.pdf","11 × 8.5 in")}
-{sdoc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in")}
-{sdoc("Surveying Conversion Factors & Constants","Length, area, volume, angle, mass and speed conversions, plus GPS and ellipsoid constants.","guides/surveying-conversions-constants.pdf")}
-{sdoc("Trigonometric Formulas for Solving Triangles","Right and oblique triangle formulas, trig functions as lengths on the unit circle, and the trig-identity hexagon. After Wolf & Ghilani, Appendix E.","guides/surveying-triangle-formulas.pdf")}
-{sdoc("Circular Segments in Surveying","Sector minus triangle equals segment: areas of parcels with curved boundaries, with worked examples.","guides/circular-segments-surveying.pdf")}
-{sdoc("Decimal Feet to Inches","Dial chart: hundredths of a foot on the outer ring, inches on the inner ring. 0.01 ft ≈ 1/8 in.","guides/decimal-feet-to-inches.pdf")}
 <article style="background:#1C2430;color:#FFFFFF;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
-<h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">More study notes</h3>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#DCE3EC">Mathematics, biochemistry, languages, writing and memory aids I have made for my own study.</p>
-<div style="padding-top:4px"><a href="notes.html" style="{BTN_LIGHT};background:#FFFFFF;border-color:#FFFFFF">Open study notes</a></div>
+<h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">Full field library</h3>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#DCE3EC">More trade books and quick-reference sheets, jobsite field notes, and study guides in math, science and languages.</p>
+<div style="padding-top:4px"><a href="notes.html" style="{BTN_LIGHT};background:#FFFFFF;border-color:#FFFFFF">Open field library</a></div>
 </article>
 <h2 id="cards" style="margin:16px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Wallet field cards</h2>
 <article style="background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
@@ -204,7 +189,7 @@ page=f'''<!doctype html>
 <a href="#guides" style="{BTNH};background:#FFFFFF;color:#1C2430">Books &amp; field guides</a>
 <a href="#tables" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Tables &amp; calculators</a>
 <a href="#cards" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Wallet field cards</a>
-<a href="notes.html" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Study notes</a>
+<a href="notes.html" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Field library</a>
 <a href="https://www.linkedin.com/in/allen-quach-95131b432/" target="_blank" rel="noopener" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">LinkedIn</a>
 <a href="guides/allen-quach-resume.pdf" target="_blank" rel="noopener" style="{BTNH};border:1px solid #6B7A8F;color:#FFFFFF">Résumé</a>
 </div>
@@ -230,6 +215,8 @@ FLASK='<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l
 GLOBE='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
 PEN='<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
 BULB='<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'
+def flex(card): return card.replace('<article style="','<article style="flex:1 1 280px;',1)
+SHEET='<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'
 def nsec(id_,icon,name,intro,cards):
     return f"""<section style="display:flex;flex-direction:column;gap:16px">{h2(id_,icon,name,False)}
 <p style="margin:0;font-size:14px;line-height:1.5;color:#4A5565">{E(intro)}</p>
@@ -239,6 +226,25 @@ BOLT='<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
 HAT='<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/>'
 HOOK='<path d="M12 2v9"/><path d="M12 11a4 4 0 1 1-4 4"/><path d="M9 2h6"/>'
 NS=[
+nsec("trade",BOOK,"Trade books & field guides","More books and guides from my coursework and the trades. Licenses are listed on each book.",[
+ flex(guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")),
+ flex(guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")),
+ flex(guide("Where the Numbers Come From: Pipe Fabricator's Blue Book & Pipefitters Handbook","Theory companion to Graves' Blue Book and Lindsey's Pipefitters Handbook. Part I derives Graves' ordinate tables (tees, laterals, dummy legs, miters, elbow cuts, plate holes); Part II covers Lindsey's bending, offsets, crossovers, brackets, branches and reducers. Every number checked against both books. Ends with a formula card, the route-surveying curve that underlies both trades, a surveying–pipefitting–conduit glossary and a conduit comparison.","Complete",pdfmeta('guides/pipe-fabricators-blue-book-companion.pdf'),'guides/pipe-fabricators-blue-book-companion.pdf')),
+ flex(guide("Geometrical Problems for Sheet Metal Pattern Work","Kittredge's 1917 Chapter IV, complete: rewritten and every figure redrawn. Lines, angles, arcs and circles; regular polygons by compass, triangle and protractor; true and approximate ellipses, arch joints, volutes, spirals and scrolls. Problems 1–85, every number checked by calculation.","Complete",pdfmeta("guides/geometrical-problems-chapter-iv.pdf","after Kittredge, 1917"),"guides/geometrical-problems-chapter-iv.pdf")),
+ flex(guide("Field Guide: Which Phase or Leg Is This Circuit On?","Two quick methods for finding a panel circuit's phase without dividing: the digit-sum method for 3-phase panels (with a speed drill for circuits 43–84) and the last-digit flip for 120/240 V split-phase panels.","Complete",pdfmeta("guides/panel-phase-field-guide.pdf"),"guides/panel-phase-field-guide.pdf")),
+ flex(guide("Transformers: Review Key Explained & Bank Connections","26 review questions answered from the ground up (grounding, delta/wye, harmonics, K-rated, autotransformers, buck-boost, control transformers, PTs, CTs, Variacs), then reading a bank drawing as delta or wye and making each connection safely.","Complete",pdfmeta("guides/transformer-review-and-bank-connections.pdf"),"guides/transformer-review-and-bank-connections.pdf")),
+ flex(guide("LADBS Best Practices: Pre-Inspection Walk & Six Hold Points","A rough-in walk before the inspector arrives (raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm), then six hold points from underground to final, built from the 2023 LADBS correction list.","Complete",pdfmeta("guides/ladbs-pre-inspection-and-hold-points.pdf"),"guides/ladbs-pre-inspection-and-hold-points.pdf")),
+ flex(soon("Cross-Connection Control Assemblies","Field notes on backflow prevention for drinking water: RP, DC, PVB and SVB assemblies, how they work and how they are tested.")),
+ flex(soon("Lighting Controls Field Manual","Commissioning and troubleshooting notes for advanced lighting controls, built from CALCTP training and manufacturer guides.")),
+]),
+nsec("quickref",SHEET,"Quick reference sheets","One- and two-page sheets to print and keep in the truck.",[
+ doc("Grounding Electrode System","Grounding and bonding at the main service and a separately derived system, per 2023 NEC / 2025 CEC. Redrawn as a clean landscape sheet.","guides/grounding-electrode-system.pdf","11 × 8.5 in"),
+ doc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in"),
+ doc("Surveying Conversion Factors & Constants","Length, area, volume, angle, mass and speed conversions, plus GPS and ellipsoid constants.","guides/surveying-conversions-constants.pdf"),
+ doc("Trigonometric Formulas for Solving Triangles","Right and oblique triangle formulas, trig functions as lengths on the unit circle, and the trig-identity hexagon. After Wolf & Ghilani, Appendix E.","guides/surveying-triangle-formulas.pdf"),
+ doc("Circular Segments in Surveying","Sector minus triangle equals segment: areas of parcels with curved boundaries, with worked examples.","guides/circular-segments-surveying.pdf"),
+ doc("Decimal Feet to Inches","Dial chart: hundredths of a foot on the outer ring, inches on the inner ring. 0.01 ft ≈ 1/8 in.","guides/decimal-feet-to-inches.pdf"),
+]),
 nsec("civil",HAT,"General & civil construction","Contracts, drawings and scheduling, plus masonry, surveying and layout on the jobsite.",[
  doc("AIA A201: General Conditions, A Field Guide","The 2017 general conditions in plain words: who does what, changes, claims, payment and closeout. A study aid, not legal advice.","notes/aia-a201-guide.pdf"),
  doc("Reading Blueprints","How a drawing set is organized, then how to read the sheets, symbols and schedules an electrician needs.","notes/blueprint-guide.pdf"),
@@ -309,11 +315,11 @@ nsec("misc",BULB,"Memory aids & misc","Odds and ends.",[
  doc("Misleading Names","Terms in math, statistics, physics, electricity, chemistry, biology and earth science whose names point the wrong way.","notes/misleading-names.pdf"),
 ]),
 ]
-npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications</title>','<title>Allen Quach — Study Notes</title>')+f"""<header style="background:#1C2430;color:#FFFFFF;padding:40px 24px 32px">
+npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications</title>','<title>Allen Quach — Field Library</title>')+f"""<header style="background:#1C2430;color:#FFFFFF;padding:40px 24px 32px">
 <div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
-<div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#C9D3E0">Study notes</div>
+<div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#C9D3E0">Field library</div>
 <h1 style="margin:0;font-size:36px;line-height:1.1;font-weight:700">Allen Quach</h1>
-<p style="margin:0;font-size:17px;line-height:1.5;color:#DCE3EC">Printable sheets and guides from my own study: jobsite field notes, plus math, science, languages and writing.</p>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#DCE3EC">Trade books, quick-reference sheets and jobsite field notes, plus study guides in math, science, languages and writing.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">
 <a href="index.html" style="{BTNH};background:#FFFFFF;color:#1C2430">← Certifications</a>
 </div></div></header>
