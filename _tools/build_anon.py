@@ -90,6 +90,7 @@ def main():
                         '<div id="guides" class="lib">', 1)
     side = side.rsplit('</aside>', 1)[0] + '</div>'
 
+    ns = re.sub(r'<article\b.*?</article>\n?', keep, ''.join(b.NS), flags=re.S)
     month = datetime.date.today().strftime('%B %Y')
     E, BTNH = b.E, b.BTNH
     head = f'''<!doctype html>
@@ -125,18 +126,18 @@ def main():
     index = head.replace('{title}', 'Field Library') + header(
         'Field library', 'Field References &amp; Study Notes',
         'Books, field guides, quick-reference sheets and study notes for electrical, instrumentation, water, HVAC and pipe work. Free to read and print.',
-        [('Books &amp; field guides', '#guides'), ('Quick reference', '#quickref'), ('Tables', '#tables'), ('Study notes', 'notes.html')]
+        [('Books &amp; field guides', '#guides'), ('Tables', '#tables'), ('Full library', 'notes.html'), ('Quick reference', 'notes.html#quickref')]
     ) + f'''<main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
 {side}
 {footer}
 </main></div></body></html>
 '''
-    notes = head.replace('{title}', 'Field Library — Study Notes') + header(
-        'Study notes', 'Study Notes',
-        'Printable sheets and guides: jobsite field notes, plus mathematics, chemistry, languages, writing and memory aids.',
+    notes = head.replace('{title}', 'Field Library — Full Library') + header(
+        'Full library', 'The Full Library',
+        'Trade books, quick-reference sheets and jobsite field notes, plus study guides in math, science, languages and writing.',
         [('← Field library', 'index.html')]
     ) + f'''<main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
-{"".join(b.NS)}
+{ns}
 {footer}
 </main></div></body></html>
 '''
