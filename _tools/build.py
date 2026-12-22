@@ -133,22 +133,34 @@ def sheet(title,sub,href):
 <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5565">Google Sheets · view only</p>
 <div style="padding-top:4px"><a href="{E(href)}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open sheet</a></div>
 </article>'''
+HB0=guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems.","Draft",pdfmeta("guides/conduit-bending.pdf","CC BY-NC-SA 4.0"),"guides/conduit-bending.pdf")
+HB1=guide("E/I Technician Binder: Electrical & Instrumentation","Instrumentation reference and exam binder for CWEA E/I Grades 1–2 and ISA CCST Levels 1–2: safety and codes, measurement and calibration, process control and tuning, final control elements, motors and drives.","Complete",pdfmeta("guides/ei-technician-binder.pdf"),"guides/ei-technician-binder.pdf")
+HB2=guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")
+HB3=guide("Lessons In Electric Circuits, Vol. III: Semiconductors","Completed and condensed edition of Tony R. Kuphaldt's text, with missing sections written and worked examples added.","Draft","191 pages · 1.1 MB · CC BY 4.0","guides/liec-vol3-semiconductors.pdf")
+HB4=guide("Drinking Water Operations: A Study Textbook","For the California treatment and distribution exams. Built from Ty Whitman's Water Sifu Companion Study Guide (2012): reorganized by subject, corrected, updated through 2026, and expanded with water math, current regulations, cross-connection control, pumps and review questions with answers.","Complete",pdfmeta("guides/drinking-water-operations.pdf","after Whitman, 2012"),"guides/drinking-water-operations.pdf")
+HB5=guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")
+HB6=guide('Welding Symbols: Reading the AWS A2.4 System','Every welding symbol from the class deck redrawn and explained, plus what the deck leaves out: finishing letters, sequence of operations, unequal-leg fillets and NDE symbols.',"Complete",pdfmeta('guides/welding-symbols-guide.pdf'),'guides/welding-symbols-guide.pdf')
+HB7=guide("Where the Numbers Come From: Pipe Fabricator's Blue Book & Pipefitters Handbook","Theory companion to Graves' Blue Book and Lindsey's Pipefitters Handbook. Part I derives Graves' ordinate tables (tees, laterals, dummy legs, miters, elbow cuts, plate holes); Part II covers Lindsey's bending, offsets, crossovers, brackets, branches and reducers. Every number checked against both books. Ends with a formula card, the route-surveying curve that underlies both trades, a surveying–pipefitting–conduit glossary and a conduit comparison.","Complete",pdfmeta('guides/pipe-fabricators-blue-book-companion.pdf'),'guides/pipe-fabricators-blue-book-companion.pdf')
+HB8=soon("Cross-Connection Control Assemblies","Field notes on backflow prevention for drinking water: RP, DC, PVB and SVB assemblies, how they work and how they are tested.")
+HB9=soon("Lighting Controls Field Manual","Commissioning and troubleshooting notes for advanced lighting controls, built from CALCTP training and manufacturer guides.")
+HB10=guide('Measurement Uncertainty: Methods & Worked Examples',"31 techniques from Possolo & Meija's Measurement Uncertainty: A Reintroduction, each worked on the book's own data: propagation, Monte Carlo, calibration curves, comparisons, Bayesian and consensus methods.","Complete",pdfmeta('guides/measurement-uncertainty.pdf','CC BY-SA 4.0'),'guides/measurement-uncertainty.pdf')
+HB11=guide("The Fundamentals of Control Theory: Study Guide","Companion to Brian Douglas's book: the control problem, open vs. closed loop, transfer functions from impulse response and Laplace, and block diagram algebra.","Complete",pdfmeta("guides/control-theory-study-guide.pdf"),"guides/control-theory-study-guide.pdf")
 SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px;align-self:flex-start">
 <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:{ACC}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Books &amp; field guides</h2>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">Books I have compiled from my coursework and credentials. Licenses are listed on each book.</p>
-{guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems.","Draft",pdfmeta("guides/conduit-bending.pdf","CC BY-NC-SA 4.0"),"guides/conduit-bending.pdf")}
-{guide("E/I Technician Binder: Electrical & Instrumentation","Instrumentation reference and exam binder for CWEA E/I Grades 1–2 and ISA CCST Levels 1–2: safety and codes, measurement and calibration, process control and tuning, final control elements, motors and drives.","Complete",pdfmeta("guides/ei-technician-binder.pdf"),"guides/ei-technician-binder.pdf")}
-{guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")}
-{guide("Lessons In Electric Circuits, Vol. III: Semiconductors","Completed and condensed edition of Tony R. Kuphaldt's text, with missing sections written and worked examples added.","Draft","191 pages · 1.1 MB · CC BY 4.0","guides/liec-vol3-semiconductors.pdf")}
-{guide("Drinking Water Operations: A Study Textbook","For the California treatment and distribution exams. Built from Ty Whitman's Water Sifu Companion Study Guide (2012): reorganized by subject, corrected, updated through 2026, and expanded with water math, current regulations, cross-connection control, pumps and review questions with answers.","Complete",pdfmeta("guides/drinking-water-operations.pdf","after Whitman, 2012"),"guides/drinking-water-operations.pdf")}
-{guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")}
-{guide('Welding Symbols: Reading the AWS A2.4 System','Every welding symbol from the class deck redrawn and explained, plus what the deck leaves out: finishing letters, sequence of operations, unequal-leg fillets and NDE symbols.',"Complete",pdfmeta('guides/welding-symbols-guide.pdf'),'guides/welding-symbols-guide.pdf')}
-{guide("Where the Numbers Come From: Pipe Fabricator's Blue Book & Pipefitters Handbook","Theory companion to Graves' Blue Book and Lindsey's Pipefitters Handbook. Part I derives Graves' ordinate tables (tees, laterals, dummy legs, miters, elbow cuts, plate holes); Part II covers Lindsey's bending, offsets, crossovers, brackets, branches and reducers. Every number checked against both books. Ends with a formula card, the route-surveying curve that underlies both trades, a surveying–pipefitting–conduit glossary and a conduit comparison.","Complete",pdfmeta('guides/pipe-fabricators-blue-book-companion.pdf'),'guides/pipe-fabricators-blue-book-companion.pdf')}
-{soon("Cross-Connection Control Assemblies","Field notes on backflow prevention for drinking water: RP, DC, PVB and SVB assemblies, how they work and how they are tested.")}
-{soon("Lighting Controls Field Manual","Commissioning and troubleshooting notes for advanced lighting controls, built from CALCTP training and manufacturer guides.")}
+{HB0}
+{HB1}
+{HB2}
+{HB3}
+{HB4}
+{HB5}
+{HB6}
+{HB7}
+{HB8}
+{HB9}
 <p style="margin:8px 0 0;font-size:13px;font-weight:600;color:#1C2430">Study companions I'm working from</p>
-{guide('Measurement Uncertainty: Methods & Worked Examples',"31 techniques from Possolo & Meija's Measurement Uncertainty: A Reintroduction, each worked on the book's own data: propagation, Monte Carlo, calibration curves, comparisons, Bayesian and consensus methods.","Complete",pdfmeta('guides/measurement-uncertainty.pdf','CC BY-SA 4.0'),'guides/measurement-uncertainty.pdf')}
-{guide("The Fundamentals of Control Theory: Study Guide","Companion to Brian Douglas's book: the control problem, open vs. closed loop, transfer functions from impulse response and Laplace, and block diagram algebra.","Complete",pdfmeta("guides/control-theory-study-guide.pdf"),"guides/control-theory-study-guide.pdf")}
+{HB10}
+{HB11}
 <article style="background:#1C2430;color:#FFFFFF;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
 <h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">Full field library</h3>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#DCE3EC">More trade books and quick-reference sheets, jobsite field notes, and study guides in math, science and languages.</p>
@@ -231,12 +243,22 @@ BOLT='<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
 HAT='<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/>'
 HOOK='<path d="M12 2v9"/><path d="M12 11a4 4 0 1 1-4 4"/><path d="M9 2h6"/>'
 NS=[
-nsec("trade",BOOK,"Trade books & field guides","More books and guides from my coursework and the trades. Licenses are listed on each book.",[
+nsec("trade",BOOK,"Trade books & field guides","Books and guides from my coursework and the trades. Licenses are listed on each book.",[
+ flex(HB0),
+ flex(HB1),
+ flex(HB2),
+ flex(HB3),
+ flex(HB4),
+ flex(HB5),
+ flex(HB6),
+ flex(HB7),
  flex(guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")),
  flex(guide("Geometrical Problems for Sheet Metal Pattern Work","Kittredge's 1917 Chapter IV, complete: rewritten and every figure redrawn. Lines, angles, arcs and circles; regular polygons by compass, triangle and protractor; true and approximate ellipses, arch joints, volutes, spirals and scrolls. Problems 1–85, every number checked by calculation.","Complete",pdfmeta("guides/geometrical-problems-chapter-iv.pdf","after Kittredge, 1917"),"guides/geometrical-problems-chapter-iv.pdf")),
  flex(guide("Field Guide: Which Phase or Leg Is This Circuit On?","Two quick methods for finding a panel circuit's phase without dividing: the digit-sum method for 3-phase panels (with a speed drill for circuits 43–84) and the last-digit flip for 120/240 V split-phase panels.","Complete",pdfmeta("guides/panel-phase-field-guide.pdf"),"guides/panel-phase-field-guide.pdf")),
  flex(guide("Transformers: Review Key Explained & Bank Connections","26 review questions answered from the ground up (grounding, delta/wye, harmonics, K-rated, autotransformers, buck-boost, control transformers, PTs, CTs, Variacs), then reading a bank drawing as delta or wye and making each connection safely.","Complete",pdfmeta("guides/transformer-review-and-bank-connections.pdf"),"guides/transformer-review-and-bank-connections.pdf")),
  flex(guide("LADBS Best Practices: Pre-Inspection Walk & Six Hold Points","A rough-in walk before the inspector arrives (raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm), then six hold points from underground to final, built from the 2023 LADBS correction list.","Complete",pdfmeta("guides/ladbs-pre-inspection-and-hold-points.pdf"),"guides/ladbs-pre-inspection-and-hold-points.pdf")),
+ flex(HB8),
+ flex(HB9),
 ]),
 nsec("quickref",SHEET,"Quick reference sheets","One- and two-page sheets to print and keep in the truck.",[
  doc("Grounding Electrode System","Grounding and bonding at the main service and a separately derived system, per 2023 NEC / 2025 CEC. Redrawn as a clean landscape sheet.","guides/grounding-electrode-system.pdf","11 × 8.5 in"),
@@ -275,6 +297,8 @@ nsec("rigging",HOOK,"Rigging, equipment & driving","Hand signals, knots, straps 
  doc("Jump-Starting a Battery","The cable sequence, then the checks before and after.","notes/jump-start-battery.pdf"),
 ]),
 nsec("math",SIGMA,"Mathematics","Engineering math guides with worked examples and common traps.",[
+ flex(HB10),
+ flex(HB11),
  doc("Linear Algebra: A Deep Dive","Picture first, then vocabulary, procedure and boxed worked examples, with the usual traps.","notes/linear-algebra-deep-dive.pdf"),
  doc("Linear Algebra, Made Physical","Linear algebra taught through quantum mechanics and the experiments that confirmed it: bases, projections, eigenvalues, Hermitian and unitary matrices.","notes/linear-algebra-made-physical.pdf"),
  doc("Vector Calculus: A Working Guide","What each operator measures, the equation sheet, worked problems and traps; the big theorems as one idea.","notes/vector-calculus.pdf","color"),
