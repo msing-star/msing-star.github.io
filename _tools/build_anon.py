@@ -133,7 +133,7 @@ def main():
 '''
     notes = head.replace('{title}', 'Field Library — Study Notes') + header(
         'Study notes', 'Study Notes',
-        'Printable sheets and guides outside the trade: mathematics, chemistry, languages, writing and memory aids.',
+        'Printable sheets and guides: jobsite field notes, plus mathematics, chemistry, languages, writing and memory aids.',
         [('← Field library', 'index.html')]
     ) + f'''<main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
 {"".join(b.NS)}
