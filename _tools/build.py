@@ -103,12 +103,12 @@ OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 def pdfmeta(href,extra=''):
     f=os.path.join(ROOT,href); kb=os.path.getsize(f)/1024
     try:
-        import pypdf; n=len(pypdf.PdfReader(f).pages); pg=f"{n} page{'s' if n!=1 else ''} · "
+        assert f.endswith('.pdf'); import pypdf; n=len(pypdf.PdfReader(f).pages); pg=f"{n} page{'s' if n!=1 else ''} · "
     except Exception: pg=''
     sz=f"{kb/1024:.1f} MB" if kb>=1000 else f"{kb:.0f} KB"
     return pg+sz+(' · '+extra if extra else '')
 def doc(title,sub,href,extra='',more=()):
-    btns=f'<a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open PDF</a>'+''.join(
+    btns=f'<a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">'+('Download spreadsheet' if href.endswith('.xlsx') else 'Open PDF')+'</a>'+''.join(
         f'<a href="{h}" target="_blank" rel="noopener" style="{BTN_LIGHT}">{E(l)}</a>' for l,h in more)
     return f'''<article style="flex:1 1 280px;background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
 <h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">{E(title)}</h3>
@@ -372,6 +372,7 @@ nsec("lang",GLOBE,"Languages","Characters, grammar and etiquette across East Asi
  doc("Chinese Character Components","74 meaning parts and 105 sound families from the ~2,000 most common characters, simplified with traditional.","notes/chinese-components-jyutping.pdf","pinyin + Jyutping",[("Pinyin-only version","notes/chinese-components.pdf")]),
  doc("Chinese Character Components, Sheet 2","Components Sheet 1 left out, plus meaning parts and sound families for characters ranked 2,001–4,000.","notes/chinese-components-sheet-2.pdf"),
  doc("600 Common Chinese Characters","Simplified and traditional, pinyin and Jyutping, how each is built, plus 400 common words and the sound families.","notes/600-common-chinese-characters.pdf"),
+ doc("1,000 Chinese Idioms (Chengyu)","Ranked by how often they appear in Chinese: simplified and traditional, pinyin and Jyutping, literal meaning, English gloss, origin story and an example sentence, plus whether Japanese, Korean and Vietnamese share each one. A Method sheet explains the scores.","notes/chinese-idioms-1000.xlsx","Excel workbook"),
  doc("Mandarin & Cantonese Word Order","The sentence template built up slot by slot in both languages, and where Cantonese order differs from Mandarin.","notes/mandarin-cantonese-word-order.pdf"),
  doc("Japanese & Korean Sentence Structure","Side-by-side sentence patterns in polite forms: verb last, postpositions, head-final clauses.","notes/japanese-korean-sentence-structure.pdf"),
  doc("Forms of Address","Cut-out cards on honorifics, kinship terms and diminutives: Japanese, Korean, Vietnamese, Cantonese, Turkish, Spanish, Portuguese, Slavic, French and British English.","notes/forms-of-address-cards.pdf"),
