@@ -289,6 +289,7 @@ nsec("trade",BOOK,"Trade books & field guides","Books and guides from my coursew
  flex(HB4),
  flex(HB5),
  flex(HB6),
+ doc("Welding Settings: Stick, MIG, Flux Core & TIG","Starting amps, volts, wire speed, gas flow and AC balance for all eight plate positions: 3/8 in. steel plate, and 16 gauge steel, stainless and aluminum. Plus filler rods, which knob to turn, and a settings log.","notes/welding-settings.pdf"),
  flex(HB7),
  flex(HB12),
  flex(guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")),
