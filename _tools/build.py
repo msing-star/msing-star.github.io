@@ -339,7 +339,7 @@ nsec("electrical",BOLT,"Electrical construction","Transformers and standby power
  flex(guide("LADBS Best Practices: Pre-Inspection Walk & Six Hold Points","A rough-in walk before the inspector arrives (raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm), then six hold points from underground to final, built from the 2023 LADBS correction list.","Complete",pdfmeta("guides/ladbs-pre-inspection-and-hold-points.pdf"),"guides/ladbs-pre-inspection-and-hold-points.pdf")),
 ]),
 nsec("rigging",HOOK,"Rigging, equipment & driving","Hand signals, knots, straps and the machines you end up running on a jobsite.",[
- doc("Rigging and Moving Switchgear into Tight Rooms","Getting heavy, top-heavy gear from the truck to the pad with no crane, forklift or spare floor: planning, floor tools, cribbing, overhead rigging, the tilt-in, the corner and getting up onto the housekeeping pad, plus a one-page lift plan.","notes/rigging-switchgear-tight-rooms.pdf"),
+ doc("Rigging and Moving Switchgear into Tight Rooms","Getting heavy, top-heavy gear from the truck to the pad with no crane, forklift or spare floor: planning, floor tools, cribbing, overhead rigging, the tilt-in, the corner and getting up onto the housekeeping pad, hanging a small transformer, plus a one-page lift plan.","notes/rigging-switchgear-tight-rooms.pdf"),
  doc("Rigger & Crane Hand Signals","The standard signals on one sheet, per OSHA 1926 Subpart CC and ASME B30.5.","notes/rigger-hand-signals.pdf"),
  doc("Six Knots","Six working knots and when to use each. The right knot is the one whose failure you can live with.","notes/six-knots.pdf"),
  doc("Ratchet Straps","How to use them, then every trick worth knowing.","notes/ratchet-straps.pdf"),
