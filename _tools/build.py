@@ -141,6 +141,7 @@ HB4=guide("Drinking Water Operations: A Study Textbook","For the California trea
 HB5=guide("HVACR Basics: A Field Handbook","For the new technician: theory, gauges, charging, recovery, evacuation, troubleshooting and pull-out field cards.","Complete","56 pages · 2.4 MB","guides/hvacr-basics-field-handbook.pdf")
 HB6=guide('Welding Symbols: Reading the AWS A2.4 System','Every welding symbol from the class deck redrawn and explained, plus what the deck leaves out: finishing letters, sequence of operations, unequal-leg fillets and NDE symbols.',"Complete",pdfmeta('guides/welding-symbols-guide.pdf'),'guides/welding-symbols-guide.pdf')
 HB7=guide("Where the Numbers Come From: Pipe Fabricator's Blue Book & Pipefitters Handbook","Theory companion to Graves' Blue Book and Lindsey's Pipefitters Handbook. Part I derives Graves' ordinate tables (tees, laterals, dummy legs, miters, elbow cuts, plate holes); Part II covers Lindsey's bending, offsets, crossovers, brackets, branches and reducers. Every number checked against both books. Ends with a formula card, the route-surveying curve that underlies both trades, a surveying–pipefitting–conduit glossary and a conduit comparison.","Complete",pdfmeta('guides/pipe-fabricators-blue-book-companion.pdf'),'guides/pipe-fabricators-blue-book-companion.pdf')
+HB12=guide("Medium-Voltage Cable: A Complete Guide","15 kV class cable from the inside out: the six layers, sizing a feeder, ampacity, Burndy dies and crimping, pulling, splices and terminations, finding phases, electrically safe work, outages, and DC hipot vs. VLF testing. Twenty practice problems and four pull-out sheets.","Draft",pdfmeta("guides/medium-voltage-cable-guide.pdf"),"guides/medium-voltage-cable-guide.pdf")
 HB8=soon("Cross-Connection Control Assemblies","Field notes on backflow prevention for drinking water: RP, DC, PVB and SVB assemblies, how they work and how they are tested.")
 HB9=guide("Total Lighting Controls Guide","From lighting basics and Title 24 through how control systems are built, daylight loops, 277 V work, control drawings, a device database, brand systems, emergency and outdoor controls, legacy troubleshooting, wireless, DALI, DMX, networking, BMS and commissioning. Follows the CalCTP installer course order.","Draft",pdfmeta("guides/total-lighting-controls-guide.pdf"),"guides/total-lighting-controls-guide.pdf")
 HB10=guide('Measurement Uncertainty: Methods & Worked Examples',"31 techniques from Possolo & Meija's Measurement Uncertainty: A Reintroduction, each worked on the book's own data: propagation, Monte Carlo, calibration curves, comparisons, Bayesian and consensus methods.","Complete",pdfmeta('guides/measurement-uncertainty.pdf','CC BY-SA 4.0'),'guides/measurement-uncertainty.pdf')
@@ -169,6 +170,7 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 {HB5}
 {HB6}
 {HB7}
+{HB12}
 {HB8}
 {HB9}
 <p style="margin:8px 0 0;font-size:13px;font-weight:600;color:#1C2430">Study companions I'm working from</p>
@@ -288,6 +290,7 @@ nsec("trade",BOOK,"Trade books & field guides","Books and guides from my coursew
  flex(HB5),
  flex(HB6),
  flex(HB7),
+ flex(HB12),
  flex(guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")),
  flex(guide("Geometrical Problems for Sheet Metal Pattern Work","Kittredge's 1917 Chapter IV, complete: rewritten and every figure redrawn. Lines, angles, arcs and circles; regular polygons by compass, triangle and protractor; true and approximate ellipses, arch joints, volutes, spirals and scrolls. Problems 1–85, every number checked by calculation.","Complete",pdfmeta("guides/geometrical-problems-chapter-iv.pdf","after Kittredge, 1917"),"guides/geometrical-problems-chapter-iv.pdf")),
  flex(guide("Principles of Pattern Cutting","Kittredge's 1917 Chapter V, rewritten with every figure redrawn: why patterns are cut the way they are, through parallel-line, radial-line and triangulation development. Follows Chapter IV's geometry; every number checked by calculation.","Complete",pdfmeta("guides/principles-of-pattern-cutting-chapter-v.pdf","after Kittredge, 1917"),"guides/principles-of-pattern-cutting-chapter-v.pdf")),
