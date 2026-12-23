@@ -22,10 +22,10 @@ EXCLUDE = {
     'guides/electronic-devices-course-notes.pdf',     # names the instructor and course
 }
 # Text cut out of PDFs wherever it appears (longest first).
-REDACT = ['Compiled by Allen Quach', 'Allen Ly Quach', 'Allen Quach', 'Quach', '郭李德', 'Uranga', 'Covina', 'msing-star']
+REDACT = ['and on Joe Denny’s lectures.', 'and on Joe Denny\'s lectures.', 'Joe Denny', 'Compiled by Allen Quach', 'Allen Ly Quach', 'Allen Quach', 'Quach', '郭李德', 'Uranga', 'Covina', 'msing-star']
 # Anything matching this in the finished output blocks publishing.
 BLOCK = re.compile(
-    r'Quach|郭李德|Uranga|Covina|msing|linkedin\.com|zazzle|Local 11|Taft Electric|'
+    r'Quach|郭李德|Uranga|Denny|Covina|msing|linkedin\.com|zazzle|Local 11|Taft Electric|'
     r"\bAl's\b|"
     r'175770|59435|48366|2276925|2412239|265413390508|602298498|'
     r'\bAllen\b(?![- ]?(?:Bradley|wrench|key|head|screw))', re.I)
