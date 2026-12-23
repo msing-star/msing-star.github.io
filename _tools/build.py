@@ -311,7 +311,7 @@ nsec("civil",HAT,"General & civil construction","Contracts, drawings and schedul
 nsec("site",SHOVEL,"Site work & labor","Layout, surveying, trenching, rebar, block and vaults, and the hand tools that move material all day.",[
  doc("String Layout with Batter Boards","Absolute beginner guide, steps numbered: batter boards, string lines, squaring with 3-4-5, and the diagonal check.","notes/string-layout-batter-boards.pdf"),
  doc("3-4-5 Layout","Squaring a corner with the 3-4-5 triangle, and why marks, string and tape make it feel off.","notes/three-four-five-layout.pdf"),
- doc("Differential Leveling","Setting up and leveling the instrument, then running a level loop and closing it.","notes/differential-leveling.pdf"),
+ doc("Differential Leveling","Carrying and setting up a level, leveling the three-screw head, then backsight, foresight, grade, and cut or fill.","notes/differential-leveling.pdf"),
  doc("Reading the Grade Rod","The rod face decoded: feet, tenths and hundredths, and reading it fast.","notes/grade-rod-reading.pdf"),
  doc("Trench Shoring","When a trench needs protection, sloping, benching, shields and hydraulic shoring in detail, and why walls fail. OSHA 1926 Subpart P.","notes/trench-shoring.pdf"),
  doc("Shoveling: Dig, Move & Snow","Three jobs in one guide. Moving loose material all day with small bites and the thigh fulcrum, breaking solid ground, potholing around utilities, and pushing snow instead of lifting it.","notes/shoveling-all-day.pdf"),
