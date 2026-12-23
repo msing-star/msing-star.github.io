@@ -309,7 +309,7 @@ nsec("civil",HAT,"General & civil construction","Contracts, drawings and schedul
  doc("Scheduling & the Critical Path","The longest chain of work sets the finish date; everything else has float. How to find it and read a schedule.","notes/scheduling-critical-path.pdf"),
 ]),
 nsec("site",SHOVEL,"Site work & labor","Layout, surveying, trenching, rebar, block and vaults, and the hand tools that move material all day.",[
- doc("String Layout with Batter Boards","Absolute beginner guide, steps numbered: batter boards, string lines, squaring with 3-4-5, and the diagonal check.","notes/string-layout-batter-boards.pdf"),
+ doc("String Layout with Batter Boards","Building stakeout the standard surveying way: locate from the lot lines, offset hubs, batter boards at elevation, corners and line nails set by instrument, diagonal checks. Tape and 3-4-5 method for small work.","notes/string-layout-batter-boards.pdf"),
  doc("3-4-5 Layout","Squaring a corner with the 3-4-5 triangle, and why marks, string and tape make it feel off.","notes/three-four-five-layout.pdf"),
  doc("Differential Leveling","Carrying and setting up a level, leveling the three-screw head, then backsight, foresight, grade, and cut or fill.","notes/differential-leveling.pdf"),
  doc("Reading the Grade Rod","The rod face decoded: feet, tenths and hundredths, and reading it fast.","notes/grade-rod-reading.pdf"),
