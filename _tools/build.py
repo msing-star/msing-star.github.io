@@ -385,6 +385,7 @@ nsec("writing",PEN,"Writing & rhetoric","How classical and French schooling teac
 ]),
 nsec("misc",BULB,"Memory aids & misc","Odds and ends.",[
  doc("Kettlebell Field Guide","Core, posture and shoulder strength for overhead work: 15 moves ranked, form cues, safety notes for the back and rotator cuff, and a 3-day week.","notes/kettlebell-field-guide.pdf"),
+ doc("Sacred Sayings in Everyday Speech","Christian, Islamic, Hindu and Buddhist phrases that live on in everyday speech, and how they differ by region. A companion to What the Idioms Say.","notes/sacred-sayings-everyday-speech.pdf"),
  doc("Morse Code Cards","Cut-out flash cards in Koch order for learning by sound.","notes/morse-code-cards.pdf"),
  doc("NATO Phonetic Alphabet","A four-scene story mnemonic for Alfa through Zulu.","notes/nato-alphabet-story.pdf"),
  doc("Misleading Names","Terms in math, statistics, physics, electricity, chemistry, biology and earth science whose names point the wrong way.","notes/misleading-names.pdf"),
