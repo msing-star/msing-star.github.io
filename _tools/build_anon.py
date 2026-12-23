@@ -65,6 +65,36 @@ def check_pdf(path):
     return bad
 
 
+def scrub_xlsx(src, dst):
+    """Copy a workbook with blank document properties (author, last editor, company)."""
+    import zipfile
+    core = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+            'xmlns:dc="http://purl.org/dc/elements/1.1/"></cp:coreProperties>')
+    with zipfile.ZipFile(src) as zi, zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED) as zo:
+        for it in zi.infolist():
+            data = zi.read(it.filename)
+            if it.filename == 'docProps/core.xml':
+                data = core.encode()
+            elif it.filename == 'docProps/app.xml':
+                data = re.sub(rb'<(Company|Manager)>.*?</\1>', b'', data)
+            zo.writestr(it, data)
+
+
+def check_xlsx(path):
+    import zipfile
+    bad = []
+    with zipfile.ZipFile(path) as z:
+        for n in z.namelist():
+            if n.endswith('.xml') or n.endswith('.rels'):
+                t = z.read(n).decode('utf-8', 'ignore')
+                for m in set(BLOCK.findall(t)):
+                    bad.append(f'{n}: {m}')
+                if n == 'docProps/core.xml' and re.search(r'<dc:creator>|<cp:lastModifiedBy>', t):
+                    bad.append('author property present')
+    return bad
+
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -74,6 +104,10 @@ def main():
         rel = os.path.relpath(f, SRC).replace(os.sep, '/')
         if rel not in EXCLUDE:
             scrub_pdf(f, os.path.join(OUT, rel))
+    for f in sorted(glob.glob(os.path.join(SRC, 'notes', '*.xlsx'))):
+        rel = os.path.relpath(f, SRC).replace(os.sep, '/')
+        if rel not in EXCLUDE:
+            scrub_xlsx(f, os.path.join(OUT, rel))
 
     # Reuse the personal site's card definitions, with page counts/sizes read from the scrubbed copies.
     os.environ['SITE_ROOT'] = OUT
@@ -149,7 +183,7 @@ def main():
 
     # Only keep PDFs the pages actually link.
     linked = set(re.findall(r'href="((?:guides|notes)/[^"]+)"', index + notes))
-    for f in glob.glob(os.path.join(OUT, '*', '*.pdf')):
+    for f in glob.glob(os.path.join(OUT, '*', '*.pdf')) + glob.glob(os.path.join(OUT, '*', '*.xlsx')):
         if os.path.relpath(f, OUT).replace(os.sep, '/') not in linked:
             os.remove(f)
 
@@ -164,8 +198,10 @@ def main():
             problems.append(f'missing file: {rel}')
         elif rel.endswith('.pdf'):
             problems += [f'{rel} {x}' for x in check_pdf(p)]
+        elif rel.endswith('.xlsx'):
+            problems += [f'{rel} {x}' for x in check_xlsx(p)]
         else:
-            problems.append(f'non-PDF file linked: {rel}')
+            problems.append(f'unsupported file linked: {rel}')
     if problems:
         print('NOT SAFE TO PUBLISH:'); [print('  ' + x) for x in problems]
         sys.exit(1)
