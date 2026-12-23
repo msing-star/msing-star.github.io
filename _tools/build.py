@@ -317,7 +317,7 @@ nsec("site",SHOVEL,"Site work & labor","Layout, surveying, trenching, rebar, blo
  doc("Shoveling: Dig, Move & Snow","Three jobs in one guide. Moving loose material all day with small bites and the thigh fulcrum, breaking solid ground, potholing around utilities, and pushing snow instead of lifting it.","notes/shoveling-all-day.pdf"),
  doc("The Digging Bar","Lift, drop, and let the weight break the ground. Which end to use, drop stroke, prying, tamping and other uses, and staying off buried lines.","notes/digging-bar.pdf"),
  doc("The Wheelbarrow, End to End","Choosing, assembling and loading by weight, then lifting, pushing, slopes and dumping, plus what rides on it for each job.","notes/wheelbarrow.pdf"),
- doc("Tying Rebar","Reading the bar, then the snap, saddle and figure-eight ties hand by hand with the wire path drawn. Plus plier setup, which crossings to tie, and building rhythm.","notes/rebar-tying.pdf"),
+ doc("Tying Rebar","Reading the bar, then the snap, saddle and figure-eight ties hand by hand with the wire path drawn. Plus the steel fixing nipper method, plier setup, which crossings to tie, and building rhythm.","notes/rebar-tying.pdf"),
  doc("Laying Block (Los Angeles)","From bare footing to a grouted, tooled wall, with City of Los Angeles requirements.","notes/laying-block-la.pdf"),
  doc("Laying Out Vaults & Manholes","Corners and offsets, spray, shooting grade, EMT reference pins, bedding rock, and dropping the structure on its strings.","notes/vault-manhole-layout.pdf"),
  doc("Finishing the Vault Interior","Clean, ground rod, dry pack the entries, pull and dress conductors, rack on strut with ceramic insulators, and bond everything, lid included.","notes/vault-finishing.pdf"),
