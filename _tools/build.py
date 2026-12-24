@@ -316,7 +316,7 @@ nsec("site",SHOVEL,"Site work & labor","Layout, surveying, trenching, rebar, blo
  doc("String Layout with Batter Boards","Building stakeout the standard surveying way: locate from the lot lines, offset hubs, batter boards at elevation, corners and line nails set by instrument, diagonal checks. Tape and 3-4-5 method for small work.","notes/string-layout-batter-boards.pdf"),
  doc("3-4-5 Layout","Squaring a corner with the 3-4-5 triangle, and why marks, string and tape make it feel off.","notes/three-four-five-layout.pdf"),
  doc("Differential Leveling","Carrying and setting up a level, leveling the three-screw head, then backsight, foresight, grade, and cut or fill.","notes/differential-leveling.pdf"),
- doc("Reading the Grade Rod","The rod face decoded: feet, tenths and hundredths, and reading it fast.","notes/grade-rod-reading.pdf"),
+ doc("Reading the Grade Rod","The rod face decoded, tenths to inches, holding the rod and laser receivers. Then direct reading (Lenker) rods for elevation and cut/fill, and bar code rods. With quizzes.","notes/grade-rod-reading.pdf"),
  doc("Trench Shoring","When a trench needs protection, sloping, benching, shields and hydraulic shoring in detail, and why walls fail. OSHA 1926 Subpart P.","notes/trench-shoring.pdf"),
  doc("Shoveling: Dig, Move & Snow","Three jobs in one guide. Moving loose material all day with small bites and the thigh fulcrum, breaking solid ground, potholing around utilities, and pushing snow instead of lifting it.","notes/shoveling-all-day.pdf"),
  doc("The Digging Bar","Lift, drop, and let the weight break the ground. Which end to use, drop stroke, prying, tamping and other uses, and staying off buried lines.","notes/digging-bar.pdf"),
