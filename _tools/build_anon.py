@@ -161,7 +161,7 @@ def main():
     index = head.replace('{title}', 'Field Library') + header(
         'Field library', 'Field References &amp; Study Notes',
         'Books, field guides, quick-reference sheets and study notes for electrical, instrumentation, water, HVAC and pipe work. Free to read and print.',
-        [('Books &amp; field guides', '#guides'), ('Tables', '#tables'), ('Full library', 'notes.html'), ('Quick reference', 'notes.html#quickref')], b.SEARCH_FORM
+        [('Books &amp; field guides', '#guides'), ('Tables', '#tables'), ('Full library', 'notes.html')], b.SEARCH_FORM
     ) + f'''<main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
 {side}
 {footer}
@@ -172,6 +172,7 @@ def main():
         'Trade books, quick-reference sheets and jobsite field notes, plus study guides in math, science, languages and writing.',
         [('← Field library', 'index.html')], b.SEARCH_BOX
     ) + f'''<main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
+{b.JUMP}
 {ns}
 {footer}
 </main>{b.SEARCH_JS}</div></body></html>
