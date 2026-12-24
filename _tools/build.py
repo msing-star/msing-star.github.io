@@ -90,7 +90,7 @@ section("star","Recognition",[
 ]
 
 def guide(title,sub,status,meta,href):
-    st=f'<span style="flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;{TAGS["gray" if status!="Complete" else "green"]}">{E(status)}</span>'
+    st=f'<span style="flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;{TAGS["green" if status in ("Complete","First Edition") else "gray"]}">{E(status)}</span>'
     return f'''<article style="background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">{E(title)}</h3>{st}</div>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">{E(sub)}</p>
