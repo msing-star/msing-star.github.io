@@ -143,6 +143,7 @@ HB5=guide("HVACR Basics: A Field Handbook","For the new technician: theory, gaug
 HB6=guide('Welding Symbols: Reading the AWS A2.4 System','Every welding symbol from the class deck redrawn and explained, plus what the deck leaves out: finishing letters, sequence of operations, unequal-leg fillets and NDE symbols.',"Complete",pdfmeta('guides/welding-symbols-guide.pdf'),'guides/welding-symbols-guide.pdf')
 HB7=guide("Where the Numbers Come From: Pipe Fabricator's Blue Book & Pipefitters Handbook","Theory companion to Graves' Blue Book and Lindsey's Pipefitters Handbook. Part I derives Graves' ordinate tables (tees, laterals, dummy legs, miters, elbow cuts, plate holes); Part II covers Lindsey's bending, offsets, crossovers, brackets, branches and reducers. Every number checked against both books. Ends with a formula card, the route-surveying curve that underlies both trades, a surveying–pipefitting–conduit glossary and a conduit comparison.","Complete",pdfmeta('guides/pipe-fabricators-blue-book-companion.pdf'),'guides/pipe-fabricators-blue-book-companion.pdf')
 HB12=guide("Medium-Voltage Cable: A Complete Guide","15 kV class cable from the inside out: the six layers, sizing a feeder, ampacity, Burndy dies and crimping, pulling, splices and terminations, soldering, knife work, choosing a kit, finding phases, electrically safe work, outages, DC hipot vs. VLF testing, and locating and repairing a cable fault. Twenty practice problems and four pull-out sheets. Clickable contents and bookmarks.","Draft",pdfmeta("guides/medium-voltage-cable-guide.pdf"),"guides/medium-voltage-cable-guide.pdf")
+HB13=guide("Protective Relaying from the Ground Up","How the power system finds a fault, decides and trips: phasors, per unit, symmetrical components, CTs, overcurrent and coordination, directional, distance, differential and pilot schemes, then transformers, buses, motors, generators, drawings and testing. A novice's companion to Blackburn & Domin.","Complete",pdfmeta("guides/protective-relaying.pdf"),"guides/protective-relaying.pdf")
 HB8=soon("Cross-Connection Control Assemblies","Field notes on backflow prevention for drinking water: RP, DC, PVB and SVB assemblies, how they work and how they are tested.")
 HB9=guide("Total Lighting Controls Guide","From lighting basics and Title 24 through how control systems are built, daylight loops, 277 V work, control drawings, a device database, brand systems, emergency and outdoor controls, legacy troubleshooting, wireless, DALI, DMX, networking, BMS, demand response and commissioning, with a glossary and a part-number index. Follows the CalCTP installer course order.","First Edition",pdfmeta("guides/total-lighting-controls-guide.pdf"),"guides/total-lighting-controls-guide.pdf")
 HB10=guide('Measurement Uncertainty: Methods & Worked Examples',"31 techniques from Possolo & Meija's Measurement Uncertainty: A Reintroduction, each worked on the book's own data: propagation, Monte Carlo, calibration curves, comparisons, Bayesian and consensus methods.","Complete",pdfmeta('guides/measurement-uncertainty.pdf','CC BY-SA 4.0'),'guides/measurement-uncertainty.pdf')
@@ -172,6 +173,7 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 {HB6}
 {HB7}
 {HB12}
+{HB13}
 {HB8}
 {HB9}
 <p style="margin:8px 0 0;font-size:13px;font-weight:600;color:#1C2430">Study companions I'm working from</p>
@@ -291,7 +293,7 @@ NS=[
 nsec("electrical",BOLT,"Electrical & power","Conduit, cable, grounding, transformers, standby power, lighting controls and protective relaying.",[
  flex(HB0),
  flex(HB12),
- doc("Protective Relaying from the Ground Up","How the power system finds a fault, decides and trips: phasors, per unit, symmetrical components, CTs, overcurrent and coordination, directional, distance, differential and pilot schemes, then transformers, buses, motors, generators, drawings and testing. A novice's companion to Blackburn & Domin.","guides/protective-relaying.pdf"),
+ flex(HB13),
  flex(HB9),
  flex(guide("Transformers: Review Key Explained & Bank Connections","26 review questions answered from the ground up (grounding, delta/wye, harmonics, K-rated, autotransformers, buck-boost, control transformers, PTs, CTs, Variacs), then reading a bank drawing as delta or wye and making each connection safely.","Complete",pdfmeta("guides/transformer-review-and-bank-connections.pdf"),"guides/transformer-review-and-bank-connections.pdf")),
  doc("Delta vs. Wye Transformers","The same three windings connected end to end or to a neutral, and what each connection means for voltages and loads.","notes/delta-wye-transformers.pdf"),
