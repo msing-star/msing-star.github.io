@@ -1,3 +1,4 @@
+import re
 import html, os
 E=html.escape
 ACC="#1F5FAD"
@@ -280,43 +281,68 @@ BOLT='<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
 SHOVEL='<path d="M14 3l7 7M17.5 6.5l-8 8"/><path d="M9.5 14.5l-4 1-2.5 5.5 5.5-2.5 1-4"/>'
 HAT='<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/>'
 HOOK='<path d="M12 2v9"/><path d="M12 11a4 4 0 1 1-4 4"/><path d="M9 2h6"/>'
+ROOM='<path d="M4 21V4h16v17M2 21h20"/><path d="M12 7l-2 4h4l-2 4"/>'
+WAVE='<path d="M3 3v18h18"/><path d="M6 13c2-8 4-8 6 0s4 6 7-3"/>'
+DROP='<path d="M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z"/>'
+SPARK='<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19"/>'
+LEVEL='<rect x="6" y="4" width="12" height="5" rx="1"/><path d="M12 9v3M12 12l-6 9M12 12l6 9M12 12v9"/>'
+GEAR='<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'
 NS=[
-nsec("trade",BOOK,"Trade books & field guides","Books and guides from my coursework and the trades. Licenses are listed on each book.",[
+nsec("electrical",BOLT,"Electrical & power","Conduit, cable, grounding, transformers, standby power, lighting controls and protective relaying.",[
  flex(HB0),
+ flex(HB12),
+ doc("Protective Relaying from the Ground Up","How the power system finds a fault, decides and trips: phasors, per unit, symmetrical components, CTs, overcurrent and coordination, directional, distance, differential and pilot schemes, then transformers, buses, motors, generators, drawings and testing. A novice's companion to Blackburn & Domin.","guides/protective-relaying.pdf"),
+ flex(HB9),
+ flex(guide("Transformers: Review Key Explained & Bank Connections","26 review questions answered from the ground up (grounding, delta/wye, harmonics, K-rated, autotransformers, buck-boost, control transformers, PTs, CTs, Variacs), then reading a bank drawing as delta or wye and making each connection safely.","Complete",pdfmeta("guides/transformer-review-and-bank-connections.pdf"),"guides/transformer-review-and-bank-connections.pdf")),
+ doc("Delta vs. Wye Transformers","The same three windings connected end to end or to a neutral, and what each connection means for voltages and loads.","notes/delta-wye-transformers.pdf"),
+ flex(guide("Field Guide: Which Phase or Leg Is This Circuit On?","Two quick methods for finding a panel circuit's phase without dividing: the digit-sum method for 3-phase panels (with a speed drill for circuits 43–84) and the last-digit flip for 120/240 V split-phase panels.","Complete",pdfmeta("guides/panel-phase-field-guide.pdf"),"guides/panel-phase-field-guide.pdf")),
+ doc("Grounding Electrode System","Grounding and bonding at the main service and a separately derived system, per 2023 NEC / 2025 CEC. Redrawn as a clean landscape sheet.","guides/grounding-electrode-system.pdf","11 × 8.5 in"),
+ doc("Driving Ground Rods: Four Methods","Sledge, battery rotary hammer, corded rotary on a generator, and a 90 lb pneumatic: force, energy, heat and when each one times out.","notes/ground-rod-driving.pdf"),
+ doc("Household Cooking Loads: CEC Table 220.55, Reordered","The table as a decision path: what you're sizing, the nameplate, the count. Columns A, B and C, the over-12 kW adder, and worked examples. 2025 California Electrical Code.","notes/table-220-55-cooking-loads.pdf"),
+ doc("ATS Operating Instructions","Running an automatic transfer switch with a standby generator: normal, test and emergency operation.","notes/ats-operating-instructions.pdf"),
+]),
+nsec("rooms",ROOM,"Electrical rooms, block walls & inspections","City of Los Angeles room requirements and inspections, and getting conduit and boxes into masonry.",[
+ flex(guide("LADBS Best Practices: Pre-Inspection Walk & Six Hold Points","A rough-in walk before the inspector arrives (raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm), then six hold points from underground to final, built from the 2023 LADBS correction list.","Complete",pdfmeta("guides/ladbs-pre-inspection-and-hold-points.pdf"),"guides/ladbs-pre-inspection-and-hold-points.pdf")),
+ doc("Generator & Transfer Switch Rooms (Los Angeles)","The electrician's side of a generator room in the City of Los Angeles: agencies, room rules, fuel and air-quality permits.","notes/generator-transfer-switch-rooms-la.pdf"),
+ doc("Fire Riser & Fire Pump Rooms (Los Angeles)","What the electrician runs to a fire riser or fire pump room, where it goes and what inspectors look for.","notes/fire-riser-fire-pump-rooms-la.pdf"),
+ doc("Elevator Machine Room Electrical (Los Angeles)","Power, lights, shunt trip and fire alarm for an elevator machine room, and who signs off inside and outside the city.","notes/elevator-machine-room-la.pdf"),
+ doc("Stub-Up Layout for Block Walls","Setting conduit in the slab before the first block goes down, so every stub lands in a cell.","notes/stub-up-layout-block-walls.pdf"),
+ doc("Conduit in Block Walls","From under the slab, up the cells and past the horizontal rebar.","notes/conduit-in-block-walls.pdf"),
+ doc("Boxes in Block Walls","Box depth, cutting, grout and course lines.","notes/boxes-in-block-walls.pdf"),
+]),
+nsec("instrumentation",WAVE,"Instrumentation, controls & electronics","Measurement, tubing, control theory, semiconductors and industrial electronics.",[
  flex(HB1),
+ doc("Bending Instrument Tubing","The lever tube bender from zero: the L, R and 45 marks, offsets, gain, marking the whole piece before you bend, and finishing the ends. Uses the RIDGID 600 Series, with an appendix comparing it to a conduit bender.","guides/bending-instrument-tubing.pdf"),
  flex(HB2),
  flex(HB3),
+ flex(guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")),
+ flex(HB11),
+ flex(HB10),
+ doc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in"),
+]),
+nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow and refrigeration.",[
  flex(HB4),
+ flex(HB8),
  flex(HB5),
+]),
+nsec("welding",SPARK,"Welding, pipe & sheet metal","Weld symbols and settings, pipe layout tables and sheet metal pattern cutting.",[
  flex(HB6),
  doc("Welding Settings: Stick, MIG, Flux Core & TIG","Starting amps, volts, wire speed, gas flow and AC balance for all eight plate positions: 3/8 in. steel plate, and 16 gauge steel, stainless and aluminum. Plus filler rods, which knob to turn, and a settings log.","notes/welding-settings.pdf"),
  flex(HB7),
- flex(HB12),
- flex(guide("Electronic Devices: Course Notes","My study notes for the Floyd-based electronic devices course: diodes, BJTs, FETs, amplifiers, op-amps, filters, oscillators, regulators.","Draft","137 pages · 1.0 MB · sources credited inside","guides/electronic-devices-course-notes.pdf")),
  flex(guide("Geometrical Problems for Sheet Metal Pattern Work","Kittredge's 1917 Chapter IV, complete: rewritten and every figure redrawn. Lines, angles, arcs and circles; regular polygons by compass, triangle and protractor; true and approximate ellipses, arch joints, volutes, spirals and scrolls. Problems 1–85, every number checked by calculation.","Complete",pdfmeta("guides/geometrical-problems-chapter-iv.pdf","after Kittredge, 1917"),"guides/geometrical-problems-chapter-iv.pdf")),
  flex(guide("Principles of Pattern Cutting","Kittredge's 1917 Chapter V, rewritten with every figure redrawn: why patterns are cut the way they are, through parallel-line, radial-line and triangulation development. Follows Chapter IV's geometry; every number checked by calculation.","Complete",pdfmeta("guides/principles-of-pattern-cutting-chapter-v.pdf","after Kittredge, 1917"),"guides/principles-of-pattern-cutting-chapter-v.pdf")),
- flex(HB10),
- flex(HB8),
- flex(HB9),
 ]),
-nsec("quickref",SHEET,"Quick reference sheets","One- and two-page sheets to print and keep in the truck.",[
- doc("Grounding Electrode System","Grounding and bonding at the main service and a separately derived system, per 2023 NEC / 2025 CEC. Redrawn as a clean landscape sheet.","guides/grounding-electrode-system.pdf","11 × 8.5 in"),
- doc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in"),
+nsec("surveying",LEVEL,"Surveying & layout","Levels, rods, string lines and squaring, with the math and conversions behind them.",[
+ doc("Differential Leveling","Carrying and setting up a level, leveling the three-screw head, then backsight, foresight, grade, and cut or fill.","notes/differential-leveling.pdf"),
+ doc("Reading the Grade Rod","The rod face decoded, tenths to inches, holding the rod and laser receivers. Then direct reading (Lenker) rods for elevation and cut/fill, and bar code rods. With quizzes.","notes/grade-rod-reading.pdf"),
+ doc("String Layout with Batter Boards","Building stakeout the standard surveying way: locate from the lot lines, offset hubs, batter boards at elevation, corners and line nails set by instrument, diagonal checks. Tape and 3-4-5 method for small work.","notes/string-layout-batter-boards.pdf"),
+ doc("3-4-5 Layout","Squaring a corner with the 3-4-5 triangle, and why marks, string and tape make it feel off.","notes/three-four-five-layout.pdf"),
+ doc("Decimal Feet to Inches","Dial chart: hundredths of a foot on the outer ring, inches on the inner ring. 0.01 ft ≈ 1/8 in.","guides/decimal-feet-to-inches.pdf"),
  doc("Surveying Conversion Factors & Constants","Length, area, volume, angle, mass and speed conversions, plus GPS and ellipsoid constants.","guides/surveying-conversions-constants.pdf"),
  doc("Trigonometric Formulas for Solving Triangles","Right and oblique triangle formulas, trig functions as lengths on the unit circle, and the trig-identity hexagon. After Wolf & Ghilani, Appendix E.","guides/surveying-triangle-formulas.pdf"),
  doc("Circular Segments in Surveying","Sector minus triangle equals segment: areas of parcels with curved boundaries, with worked examples.","guides/circular-segments-surveying.pdf"),
- doc("Decimal Feet to Inches","Dial chart: hundredths of a foot on the outer ring, inches on the inner ring. 0.01 ft ≈ 1/8 in.","guides/decimal-feet-to-inches.pdf"),
 ]),
-nsec("civil",HAT,"General & civil construction","Contracts, drawings and scheduling.",[
- doc("AIA A201: General Conditions, A Field Guide","The 2017 general conditions in plain words: who does what, changes, claims, payment and closeout. A study aid, not legal advice.","notes/aia-a201-guide.pdf"),
- doc("Reading Blueprints","How a drawing set is organized, then how to read the sheets, symbols and schedules an electrician needs.","notes/blueprint-guide.pdf"),
- doc("Scheduling & the Critical Path","The longest chain of work sets the finish date; everything else has float. How to find it and read a schedule.","notes/scheduling-critical-path.pdf"),
-]),
-nsec("site",SHOVEL,"Site work & labor","Layout, surveying, trenching, rebar, block and vaults, and the hand tools that move material all day.",[
- doc("String Layout with Batter Boards","Building stakeout the standard surveying way: locate from the lot lines, offset hubs, batter boards at elevation, corners and line nails set by instrument, diagonal checks. Tape and 3-4-5 method for small work.","notes/string-layout-batter-boards.pdf"),
- doc("3-4-5 Layout","Squaring a corner with the 3-4-5 triangle, and why marks, string and tape make it feel off.","notes/three-four-five-layout.pdf"),
- doc("Differential Leveling","Carrying and setting up a level, leveling the three-screw head, then backsight, foresight, grade, and cut or fill.","notes/differential-leveling.pdf"),
- doc("Reading the Grade Rod","The rod face decoded, tenths to inches, holding the rod and laser receivers. Then direct reading (Lenker) rods for elevation and cut/fill, and bar code rods. With quizzes.","notes/grade-rod-reading.pdf"),
+nsec("site",SHOVEL,"Site work, concrete & masonry","Trenching, digging, rebar, block, vaults and framing cuts.",[
  doc("Trench Shoring","When a trench needs protection, sloping, benching, shields and hydraulic shoring in detail, and why walls fail. OSHA 1926 Subpart P.","notes/trench-shoring.pdf"),
  doc("Shoveling: Dig, Move & Snow","Three jobs in one guide. Moving loose material all day with small bites and the thigh fulcrum, breaking solid ground, potholing around utilities, and pushing snow instead of lifting it.","notes/shoveling-all-day.pdf"),
  doc("The Digging Bar","Lift, drop, and let the weight break the ground. Which end to use, drop stroke, prying, tamping and other uses, and staying off buried lines.","notes/digging-bar.pdf"),
@@ -327,32 +353,24 @@ nsec("site",SHOVEL,"Site work & labor","Layout, surveying, trenching, rebar, blo
  doc("Finishing the Vault Interior","Clean, ground rod, dry pack the entries, pull and dress conductors, rack on strut with ceramic insulators, and bond everything, lid included.","notes/vault-finishing.pdf"),
  doc("The Speed Square & Rafter Cuts","One triangle, five scales and a pitch number, then the plumb and seat cuts.","notes/speed-square-rafter-cuts.pdf"),
 ]),
-nsec("electrical",BOLT,"Electrical construction","Transformers and standby power, equipment rooms in the City of Los Angeles, and electrical work in block walls.",[
- doc("Delta vs. Wye Transformers","The same three windings connected end to end or to a neutral, and what each connection means for voltages and loads.","notes/delta-wye-transformers.pdf"),
- doc("ATS Operating Instructions","Running an automatic transfer switch with a standby generator: normal, test and emergency operation.","notes/ats-operating-instructions.pdf"),
- doc("Generator & Transfer Switch Rooms (Los Angeles)","The electrician's side of a generator room in the City of Los Angeles: agencies, room rules, fuel and air-quality permits.","notes/generator-transfer-switch-rooms-la.pdf"),
- doc("Fire Riser & Fire Pump Rooms (Los Angeles)","What the electrician runs to a fire riser or fire pump room, where it goes and what inspectors look for.","notes/fire-riser-fire-pump-rooms-la.pdf"),
- doc("Elevator Machine Room Electrical (Los Angeles)","Power, lights, shunt trip and fire alarm for an elevator machine room, and who signs off inside and outside the city.","notes/elevator-machine-room-la.pdf"),
- doc("Stub-Up Layout for Block Walls","Setting conduit in the slab before the first block goes down, so every stub lands in a cell.","notes/stub-up-layout-block-walls.pdf"),
- doc("Conduit in Block Walls","From under the slab, up the cells and past the horizontal rebar.","notes/conduit-in-block-walls.pdf"),
- doc("Boxes in Block Walls","Box depth, cutting, grout and course lines.","notes/boxes-in-block-walls.pdf"),
- doc("Driving Ground Rods: Four Methods","Sledge, battery rotary hammer, corded rotary on a generator, and a 90 lb pneumatic: force, energy, heat and when each one times out.","notes/ground-rod-driving.pdf"),
- doc("Household Cooking Loads: CEC Table 220.55, Reordered","The table as a decision path: what you're sizing, the nameplate, the count. Columns A, B and C, the over-12 kW adder, and worked examples. 2025 California Electrical Code.","notes/table-220-55-cooking-loads.pdf"),
- flex(guide("Field Guide: Which Phase or Leg Is This Circuit On?","Two quick methods for finding a panel circuit's phase without dividing: the digit-sum method for 3-phase panels (with a speed drill for circuits 43–84) and the last-digit flip for 120/240 V split-phase panels.","Complete",pdfmeta("guides/panel-phase-field-guide.pdf"),"guides/panel-phase-field-guide.pdf")),
- flex(guide("Transformers: Review Key Explained & Bank Connections","26 review questions answered from the ground up (grounding, delta/wye, harmonics, K-rated, autotransformers, buck-boost, control transformers, PTs, CTs, Variacs), then reading a bank drawing as delta or wye and making each connection safely.","Complete",pdfmeta("guides/transformer-review-and-bank-connections.pdf"),"guides/transformer-review-and-bank-connections.pdf")),
- flex(guide("LADBS Best Practices: Pre-Inspection Walk & Six Hold Points","A rough-in walk before the inspector arrives (raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm), then six hold points from underground to final, built from the 2023 LADBS correction list.","Complete",pdfmeta("guides/ladbs-pre-inspection-and-hold-points.pdf"),"guides/ladbs-pre-inspection-and-hold-points.pdf")),
+nsec("plans",HAT,"Plans, contracts & scheduling","Drawings, general conditions and the critical path.",[
+ doc("Reading Blueprints","How a drawing set is organized, then how to read the sheets, symbols and schedules an electrician needs.","notes/blueprint-guide.pdf"),
+ doc("AIA A201: General Conditions, A Field Guide","The 2017 general conditions in plain words: who does what, changes, claims, payment and closeout. A study aid, not legal advice.","notes/aia-a201-guide.pdf"),
+ doc("Scheduling & the Critical Path","The longest chain of work sets the finish date; everything else has float. How to find it and read a schedule.","notes/scheduling-critical-path.pdf"),
 ]),
-nsec("rigging",HOOK,"Rigging, equipment & driving","Hand signals, knots, straps and the machines you end up running on a jobsite.",[
+nsec("rigging",HOOK,"Rigging & material handling","Moving heavy gear, hand signals, knots, straps and forklifts.",[
  doc("Rigging and Moving Switchgear into Tight Rooms","Getting heavy, top-heavy gear from the truck to the pad with no crane, forklift or spare floor: planning, floor tools, cribbing, overhead rigging, the tilt-in, the corner and getting up onto the housekeeping pad, hanging a small transformer, plus a one-page lift plan.","notes/rigging-switchgear-tight-rooms.pdf"),
  doc("Rigger & Crane Hand Signals","The standard signals on one sheet, per OSHA 1926 Subpart CC and ASME B30.5.","notes/rigger-hand-signals.pdf"),
  doc("Six Knots","Six working knots and when to use each. The right knot is the one whose failure you can live with.","notes/six-knots.pdf"),
  doc("Ratchet Straps","How to use them, then every trick worth knowing.","notes/ratchet-straps.pdf"),
  doc("Sit-Down Forklift, Clutch Included","Controls, pre-use checks and driving a sit-down forklift, including clutch models.","notes/forklift-with-clutch.pdf"),
+]),
+nsec("engines",GEAR,"Engines & vehicles","Small engines on the jobsite, and the truck that gets you there.",[
+ doc("First Pull: Small Gas Engines","Starting, running and looking after generators, plate compactors, demo saws and rammers: 2-stroke vs. 4-stroke, fuel mix, choke, flooding, troubleshooting and storage, with a quick card.","notes/first-pull-small-gas-engines.pdf"),
  doc("Driving Stick Shift","Pedals first, then starting, shifting, hills and stopping.","notes/driving-stick-shift.pdf"),
  doc("Jump-Starting a Battery","The cable sequence, then the checks before and after.","notes/jump-start-battery.pdf"),
 ]),
 nsec("math",SIGMA,"Mathematics","Engineering math guides with worked examples and common traps.",[
- flex(HB11),
  doc("Linear Algebra: A Deep Dive","Picture first, then vocabulary, procedure and boxed worked examples, with the usual traps.","notes/linear-algebra-deep-dive.pdf"),
  doc("Linear Algebra, Made Physical","Linear algebra taught through quantum mechanics and the experiments that confirmed it: bases, projections, eigenvalues, Hermitian and unitary matrices.","notes/linear-algebra-made-physical.pdf"),
  doc("Vector Calculus: A Working Guide","What each operator measures, the equation sheet, worked problems and traps; the big theorems as one idea.","notes/vector-calculus.pdf","color"),
@@ -362,17 +380,17 @@ nsec("math",SIGMA,"Mathematics","Engineering math guides with worked examples an
  doc("Integration by Parts","The formula, choosing u, the DI (tabular) method and the other shortcuts.","notes/integration-by-parts.pdf"),
  doc("Alternative Methods in Mathematics","Shortcuts classrooms often skip, from Algebra II through multivariable calculus.","notes/alternative-math-methods.pdf"),
 ]),
-nsec("bio",FLASK,"Biochemistry & chemistry","Pre-med and organic chemistry memorization sheets.",[
+nsec("bio",FLASK,"Chemistry & biochemistry","Pre-med and organic chemistry memorization sheets.",[
+ doc("Periodic Table (Short Form)","Name, symbol and mass for every element on one sheet.","notes/periodic-table-a3.pdf","A3 landscape"),
+ doc("Acid Strength & pKa","A dozen anchor pKa values that let you predict organic mechanisms instead of memorizing them.","notes/pka-field-guide.pdf"),
  doc("Organic Chemistry: Short Guides","Nine short guides in teaching order: pKa, solvents, carbocations and radicals, SN1/SN2/E1/E2, spectroscopy, aromaticity, EAS, the carbonyl ladder and a reagent table.","notes/organic-chemistry-short-guides.pdf","duplex"),
+ doc("Amino Acids: The 20 Structures","Letter, code, name and side chain for all 20, drawn as at pH 7.","notes/amino-acids.pdf"),
  doc("Biochemistry: Short Guides","Six short guides: side-chain pKas, enzyme inhibition, coenzymes, energy currency, committed steps and the genetic code.","notes/biochemistry-short-guides.pdf","duplex"),
  doc("Metabolic Pathways","Structure after every step: glycolysis, citric acid cycle and more, with enzyme, cofactors and reaction type on each card.","notes/metabolic-pathways.pdf"),
  doc("More Metabolic Pathways","The rest of a Lehninger-style course, plus pathways that come back in physiology, pharmacology and boards.","notes/more-metabolic-pathways.pdf"),
  doc("Oxidative Phosphorylation","How the electron transport chain pumps protons and ATP synthase spends them.","notes/oxidative-phosphorylation.pdf"),
- doc("Amino Acids: The 20 Structures","Letter, code, name and side chain for all 20, drawn as at pH 7.","notes/amino-acids.pdf"),
- doc("Acid Strength & pKa","A dozen anchor pKa values that let you predict organic mechanisms instead of memorizing them.","notes/pka-field-guide.pdf"),
- doc("Periodic Table (Short Form)","Name, symbol and mass for every element on one sheet.","notes/periodic-table-a3.pdf","A3 landscape"),
 ]),
-nsec("lang",GLOBE,"Languages","Characters, grammar and etiquette across East Asian and European languages.",[
+nsec("lang",GLOBE,"Languages","Characters, idioms, grammar and etiquette across East Asian and European languages.",[
  doc("Chinese Character Components","74 meaning parts and 105 sound families from the ~2,000 most common characters, simplified with traditional.","notes/chinese-components-jyutping.pdf","pinyin + Jyutping",[("Pinyin-only version","notes/chinese-components.pdf")]),
  doc("Chinese Character Components, Sheet 2","Components Sheet 1 left out, plus meaning parts and sound families for characters ranked 2,001–4,000.","notes/chinese-components-sheet-2.pdf"),
  doc("600 Common Chinese Characters","Simplified and traditional, pinyin and Jyutping, how each is built, plus 400 common words and the sound families.","notes/600-common-chinese-characters.pdf"),
@@ -388,16 +406,17 @@ nsec("writing",PEN,"Writing & rhetoric","How classical and French schooling teac
  doc("From Choppy to Polished","Writing formal French for English speakers: long sentences, nominalization and connectors.","notes/from-choppy-to-polished-french.pdf"),
  doc("French School Essay Methods, Translated","Dissertation, commentaire, explication linéaire and contraction, from Eduscol guidance and teacher handouts.","notes/french-school-essay-methods.pdf","2nd edition"),
 ]),
-nsec("misc",BULB,"Memory aids & misc","Odds and ends.",[
- doc("Kettlebell Field Guide","Core, posture and shoulder strength for overhead work: 15 moves ranked, form cues, safety notes for the back and rotator cuff, and a 3-day week.","notes/kettlebell-field-guide.pdf"),
- doc("Sacred Sayings in Everyday Speech","Christian, Islamic, Hindu, Buddhist and Chinese sayings that live on in everyday speech, compared by region, by shared idea and across ten topics such as luck, money and guests, with a chapter on Kant and top-50 lists for four religions. Clickable contents and bookmarks. A companion to What the Idioms Say.","notes/sacred-sayings-everyday-speech.pdf"),
+nsec("misc",BULB,"Games, sayings & memory aids","Table games, sayings, mnemonics and a kettlebell plan.",[
  doc("Table Games of the World","Rules and beginner strategy for 14 games, one pull-out chapter each: Belote, Truco, Durak, Big Two, Scopa, dominoes, mahjong, backgammon, Ludo, Go, Xiangqi, Oware (mancala), carrom and cribbage.","notes/table-games-of-the-world.pdf"),
  doc("Hong Kong Mahjong: A Complete Guide","The Cantonese game from the tiles up: setup, play, faan scoring with worked hands, strategy, card-game equivalents, history and table talk with Jyutping, plus practice problems, a quick reference and a score sheet.","notes/hong-kong-mahjong.pdf"),
+ doc("Sacred Sayings in Everyday Speech","Christian, Islamic, Hindu, Buddhist and Chinese sayings that live on in everyday speech, compared by region, by shared idea and across ten topics such as luck, money and guests, with a chapter on Kant and top-50 lists for four religions. Clickable contents and bookmarks. A companion to What the Idioms Say.","notes/sacred-sayings-everyday-speech.pdf"),
  doc("Morse Code Cards","Cut-out flash cards in Koch order for learning by sound.","notes/morse-code-cards.pdf"),
  doc("NATO Phonetic Alphabet","A four-scene story mnemonic for Alfa through Zulu.","notes/nato-alphabet-story.pdf"),
  doc("Misleading Names","Terms in math, statistics, physics, electricity, chemistry, biology and earth science whose names point the wrong way.","notes/misleading-names.pdf"),
+ doc("Kettlebell Field Guide","Core, posture and shoulder strength for overhead work: 15 moves ranked, form cues, safety notes for the back and rotator cuff, and a 3-day week.","notes/kettlebell-field-guide.pdf"),
 ]),
 ]
+JUMP='<nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:8px">'+''.join('<a href="#%s" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #B7C0CC;background:#FFFFFF;color:#1C2430;font-size:13px;font-weight:600;text-decoration:none">%s</a>'%re.search(r'<h2 id="([^"]+)".*?</svg>(.*?)</h2>',x,re.S).groups() for x in NS)+'</nav>'
 NS=[addkw(x) for x in NS]
 npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications</title>','<title>Allen Quach — Field Library</title>')+f"""<header style="background:#1C2430;color:#FFFFFF;padding:40px 24px 32px">
 <div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
@@ -409,6 +428,7 @@ npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications<
 </div>
 {SEARCH_BOX}</div></header>
 <main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
+{JUMP}
 {"".join(NS)}
 <footer style="border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Made for my own study; check against your course materials. Last updated December 2026.</footer>
 </main>{SEARCH_JS}</div></body></html>
