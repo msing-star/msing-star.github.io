@@ -90,13 +90,14 @@ section("star","Recognition",[
 ]),
 ]
 
-def guide(title,sub,status,meta,href):
+def guide(title,sub,status,meta,href,more=()):
+    ex=''.join(f'<a href="{h}" target="_blank" rel="noopener" style="{BTN_LIGHT}">{E(l)}</a>' for l,h in more)
     st=f'<span style="flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;{TAGS["green" if status in ("Complete","First Edition") else "gray"]}">{E(status)}</span>'
     return f'''<article style="background:#FFFFFF;border:1px solid #D8DDE4;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 style="margin:0;font-size:16px;line-height:1.3;font-weight:600">{E(title)}</h3>{st}</div>
 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5565">{E(sub)}</p>
 <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5565">{E(meta)}</p>
-<div style="padding-top:4px"><a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open PDF</a></div>
+<div style="{'display:flex;flex-wrap:wrap;gap:8px;' if more else ''}padding-top:4px"><a href="{href}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open PDF</a>{ex}</div>
 </article>'''
 
 ROOT=os.environ.get('SITE_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
@@ -145,7 +146,7 @@ HB7=guide("Where the Numbers Come From: Pipe Fabricator's Blue Book & Pipefitter
 HB12=guide("Medium-Voltage Cable: A Complete Guide","15 kV class cable from the inside out: the six layers, sizing a feeder, ampacity, Burndy dies and crimping, pulling, splices and terminations, soldering, knife work, choosing a kit, finding phases, electrically safe work, outages, DC hipot vs. VLF testing, and locating and repairing a cable fault. Twenty practice problems and four pull-out sheets. Clickable contents and bookmarks.","Draft",pdfmeta("guides/medium-voltage-cable-guide.pdf"),"guides/medium-voltage-cable-guide.pdf")
 HB13=guide("Protective Relaying from the Ground Up","How the power system finds a fault, decides and trips: phasors, per unit, symmetrical components, CTs, overcurrent and coordination, directional, distance, differential and pilot schemes, then transformers, buses, motors, generators, drawings and testing. A novice's companion to Blackburn & Domin.","Complete",pdfmeta("guides/protective-relaying.pdf"),"guides/protective-relaying.pdf")
 HB8=soon("Cross-Connection Control Assemblies","Field notes on backflow prevention for drinking water: RP, DC, PVB and SVB assemblies, how they work and how they are tested.")
-HB9=guide("Total Lighting Controls Guide","From lighting basics and Title 24 through how control systems are built, daylight loops, 277 V work, control drawings, a device database, brand systems, emergency and outdoor controls, legacy troubleshooting, wireless, DALI, DMX, networking, BMS, demand response and commissioning, with a glossary and a part-number index. Follows the CalCTP installer course order.","First Edition",pdfmeta("guides/total-lighting-controls-guide.pdf"),"guides/total-lighting-controls-guide.pdf")
+HB9=guide("Total Lighting Controls Guide","From lighting basics and Title 24 through how control systems are built, daylight loops, 277 V work, control drawings, a device database, brand systems, emergency and outdoor controls, legacy troubleshooting, wireless, DALI, DMX, networking, BMS, demand response and commissioning, with a glossary and a part-number index. Follows the CalCTP installer course order. The companion spreadsheet lists all 626 devices with setup tool, failure symptom and source.","First Edition",pdfmeta("guides/total-lighting-controls-guide.pdf"),"guides/total-lighting-controls-guide.pdf",[("Device database (Excel)","guides/device-database-companion.xlsx")])
 HB10=guide('Measurement Uncertainty: Methods & Worked Examples',"31 techniques from Possolo & Meija's Measurement Uncertainty: A Reintroduction, each worked on the book's own data: propagation, Monte Carlo, calibration curves, comparisons, Bayesian and consensus methods.","Complete",pdfmeta('guides/measurement-uncertainty.pdf','CC BY-SA 4.0'),'guides/measurement-uncertainty.pdf')
 HB11=guide("The Fundamentals of Control Theory: Study Guide","Companion to Brian Douglas's book: the control problem, open vs. closed loop, transfer functions from impulse response and Laplace, and block diagram algebra.","Complete",pdfmeta("guides/control-theory-study-guide.pdf"),"guides/control-theory-study-guide.pdf")
 SEARCH_STYLE="width:100%;max-width:520px;min-height:44px;box-sizing:border-box;padding:0 14px;border-radius:6px;border:1px solid #6B7A8F;background:#FFFFFF;color:#1C2430;font:inherit;font-size:15px"

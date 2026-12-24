@@ -104,7 +104,7 @@ def main():
         rel = os.path.relpath(f, SRC).replace(os.sep, '/')
         if rel not in EXCLUDE:
             scrub_pdf(f, os.path.join(OUT, rel))
-    for f in sorted(glob.glob(os.path.join(SRC, 'notes', '*.xlsx'))):
+    for f in sorted(glob.glob(os.path.join(SRC, 'guides', '*.xlsx')) + glob.glob(os.path.join(SRC, 'notes', '*.xlsx'))):
         rel = os.path.relpath(f, SRC).replace(os.sep, '/')
         if rel not in EXCLUDE:
             scrub_xlsx(f, os.path.join(OUT, rel))
