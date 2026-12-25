@@ -271,6 +271,9 @@ def pdfkw(href):
         k=' '.join(out)
         if len(k)<300:
             k+=' '+' '.join((r.pages[i].extract_text() or '') for i in range(min(2,len(r.pages))))
+        # Some PDFs yield null/control characters between letters and joined letters (ligatures); both break search.
+        k=_re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]','',k)
+        for x,y in (('\ufb00','ff'),('\ufb01','fi'),('\ufb02','fl'),('\ufb03','ffi'),('\ufb04','ffl')): k=k.replace(x,y)
         return _re.sub(r'\s+',' ',k).strip()[:3000]
     except Exception: return ''
 def addkw(html):
@@ -333,6 +336,7 @@ nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow and refri
 nsec("plants",PLANT,"Industrial Plants","How big process plants work, unit by unit, and what they are called in the field.",[
  doc("How an Oil Refinery Works","Crude to gasoline, jet and diesel, one unit per page: crude and vacuum towers, coker, cat cracker, alky, hydrotreaters, hydrocracker, reformer, gas plants, hydrogen and sulfur, tanks and blending, octane vs. cetane, utilities, relief and flare. Molecule drawings, hazards and notes for trades.","notes/refinery-operations.pdf"),
  doc("How a Water Treatment Plant Works","River water to drinking water, one step per page: clay and alum, jar tests, rapid mix, flocculation, clarifiers, ballasted flocculation, filters and backwash, chlorine and CT, byproducts, corrosion control, sludge, controls. Federal and California rules side by side, worked examples, hazards and notes for trades.","notes/water-treatment-plant.pdf"),
+ doc("How a Wastewater Plant Works","Sewage to clean water and biosolids, one step per page: lift stations, headworks, clarifiers, activated sludge, blowers, nitrogen removal, permits, then digesters inside and out: chemistry, daily numbers, sour digesters, gas, dewatering. One 5 MGD example plant worked all the way through, plus area classification, hazards and notes for trades.","notes/wastewater-treatment-plant.pdf"),
 ]),
 nsec("welding",SPARK,"Welding, pipe & sheet metal","Metals, weld symbols and settings, pipe layout tables and sheet metal pattern cutting.",[
  flex(HB6),
