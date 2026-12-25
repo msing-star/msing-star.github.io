@@ -290,6 +290,7 @@ DROP='<path d="M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z"/>'
 SPARK='<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19"/>'
 LEVEL='<rect x="6" y="4" width="12" height="5" rx="1"/><path d="M12 9v3M12 12l-6 9M12 12l6 9M12 12v9"/>'
 GEAR='<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'
+PLANT='<path d="M3 21h18"/><path d="M5 21V9h4v12M9 21v-7h5v7"/><path d="M17 21V4M20 21V4M17 4h3"/>'
 NS=[
 nsec("electrical",BOLT,"Electrical & power","Conduit, cable, grounding, transformers, standby power, lighting controls and protective relaying.",[
  flex(HB0),
@@ -328,6 +329,9 @@ nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow and refri
  flex(HB4),
  flex(HB8),
  flex(HB5),
+]),
+nsec("plants",PLANT,"Industrial Plants","How big process plants work, unit by unit, and what they are called in the field.",[
+ doc("How an Oil Refinery Works","Crude to gasoline, jet and diesel, one unit per page: crude and vacuum towers, coker, cat cracker, alky, hydrotreaters, hydrocracker, reformer, gas plants, hydrogen and sulfur, tanks and blending, octane vs. cetane, utilities, relief and flare. Molecule drawings, hazards and notes for trades.","notes/refinery-operations.pdf"),
 ]),
 nsec("welding",SPARK,"Welding, pipe & sheet metal","Metals, weld symbols and settings, pipe layout tables and sheet metal pattern cutting.",[
  flex(HB6),
