@@ -332,6 +332,7 @@ nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow and refri
 ]),
 nsec("plants",PLANT,"Industrial Plants","How big process plants work, unit by unit, and what they are called in the field.",[
  doc("How an Oil Refinery Works","Crude to gasoline, jet and diesel, one unit per page: crude and vacuum towers, coker, cat cracker, alky, hydrotreaters, hydrocracker, reformer, gas plants, hydrogen and sulfur, tanks and blending, octane vs. cetane, utilities, relief and flare. Molecule drawings, hazards and notes for trades.","notes/refinery-operations.pdf"),
+ doc("How a Water Treatment Plant Works","River water to drinking water, one step per page: clay and alum, jar tests, rapid mix, flocculation, clarifiers, ballasted flocculation, filters and backwash, chlorine and CT, byproducts, corrosion control, sludge, controls. Federal and California rules side by side, worked examples, hazards and notes for trades.","notes/water-treatment-plant.pdf"),
 ]),
 nsec("welding",SPARK,"Welding, pipe & sheet metal","Metals, weld symbols and settings, pipe layout tables and sheet metal pattern cutting.",[
  flex(HB6),
