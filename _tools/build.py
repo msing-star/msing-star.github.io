@@ -353,7 +353,7 @@ nsec("surveying",LEVEL,"Surveying & layout","Levels, rods, string lines and squa
 ]),
 nsec("site",SHOVEL,"Site work, concrete & masonry","Trenching, digging, rebar, block, vaults and framing cuts.",[
  doc("Trench Shoring","When a trench needs protection, sloping, benching, shields and hydraulic shoring in detail, and why walls fail. OSHA 1926 Subpart P.","notes/trench-shoring.pdf"),
- doc("Shoveling: Dig, Move & Snow","Three jobs in one guide. Moving loose material all day with small bites and the thigh fulcrum, breaking solid ground, potholing around utilities, and pushing snow instead of lifting it.","notes/shoveling-all-day.pdf"),
+ doc("Shoveling: Dig, Move & Snow","Moving loose material all day with small bites and the thigh fulcrum. Digging a hole the laborer's way: one cavity to finished depth, collapse the walls into it, clear the spoils. Also back-thigh drive, swinging instead of carrying, potholing around utilities, and pushing snow.","notes/shoveling-all-day.pdf"),
  doc("The Digging Bar","Lift, drop, and let the weight break the ground. Which end to use, drop stroke, prying, tamping and other uses, and staying off buried lines.","notes/digging-bar.pdf"),
  doc("The Wheelbarrow, End to End","Choosing, assembling and loading by weight, then lifting, pushing, slopes and dumping, plus what rides on it for each job.","notes/wheelbarrow.pdf"),
  doc("Tying Rebar","Reading the bar, then the snap, saddle and figure-eight ties hand by hand with the wire path drawn. Plus the steel fixing nipper method, plier setup, which crossings to tie, and building rhythm.","notes/rebar-tying.pdf"),
