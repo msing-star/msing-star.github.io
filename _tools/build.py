@@ -135,7 +135,7 @@ def sheet(title,sub,href):
 <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5565">Google Sheets · view only</p>
 <div style="padding-top:4px"><a href="{E(href)}" target="_blank" rel="noopener" style="{BTN_LIGHT}">Open sheet</a></div>
 </article>'''
-HB0=guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems.","Draft",pdfmeta("guides/conduit-bending.pdf","CC BY-NC-SA 4.0"),"guides/conduit-bending.pdf")
+HB0=guide("Conduit Bending: Theory, Layouts & Problems","Measure, mark, bend, check: offsets, saddles, kicks and layouts, with worked problems. Code references checked against the 2025 California Electrical Code (2023 NEC).","Draft",pdfmeta("guides/conduit-bending.pdf","CC BY-NC-SA 4.0"),"guides/conduit-bending.pdf")
 HB1=guide("E/I Technician Binder: Electrical & Instrumentation","Instrumentation reference and exam binder for CWEA E/I Grades 1–2 and ISA CCST Levels 1–2: safety and codes, measurement and calibration, process control and tuning, final control elements, motors and drives.","Complete",pdfmeta("guides/ei-technician-binder.pdf"),"guides/ei-technician-binder.pdf")
 HB2=guide("ELEC 54A Industrial Electronics","Jim Uranga's Mt. SAC course, compiled as a textbook from his lecture decks with my supplements: sensors, thyristors, PID, relay logic, motors, starters, VFDs.","Complete","242 pages · 4.3 MB · posted with the instructor's permission","guides/elec54a-industrial-electronics.pdf")
 HB3=guide("Lessons In Electric Circuits, Vol. III: Semiconductors","Completed and condensed edition of Tony R. Kuphaldt's text: rewritten short, every pending section written new, dated material updated, figures redrawn, and worked examples and practice problems added with every number computed.","Draft",pdfmeta("guides/liec-vol3-semiconductors.pdf","CC BY 4.0"),"guides/liec-vol3-semiconductors.pdf")
@@ -253,6 +253,7 @@ GLOBE='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12
 PEN='<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
 BULB='<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'
 def flex(card): return card.replace('<article style="','<article style="flex:1 1 280px;',1)
+KNIFE='<path d="M3 15 15 3c3 3 3 7 0 10l-3 3-3-3"/><path d="M9 13 3 19l2 2 6-6"/>'
 SHEET='<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'
 def nsec(id_,icon,name,intro,cards):
     return f"""<section style="display:flex;flex-direction:column;gap:16px">{h2(id_,icon,name,False)}
@@ -332,6 +333,7 @@ nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow and refri
  flex(HB4),
  flex(HB8),
  flex(HB5),
+ doc("Furnace & Condenser Wiring","Wiring a gas furnace to a split-system condenser: the three circuits as one ladder, wire-by-wire lists, thermostat terminals and the C wire, meter checks, sequence of operation, troubleshooting and 30 review questions answered.","notes/furnace-condenser-wiring.pdf"),
 ]),
 nsec("plants",PLANT,"Industrial Plants","How big process plants work, unit by unit, and what they are called in the field.",[
  doc("How an Oil Refinery Works","Crude to gasoline, jet and diesel, one unit per page: crude and vacuum towers, coker, cat cracker, alky, hydrotreaters, hydrocracker, reformer, gas plants, hydrogen and sulfur, tanks and blending, octane vs. cetane, power, relief and flare. Also a skyline chart for naming units, 100 barrels traced through the plant, corrosion, molecule drawings, hazards and notes for trades.","notes/refinery-operations.pdf"),
@@ -340,6 +342,7 @@ nsec("plants",PLANT,"Industrial Plants","How big process plants work, unit by un
 ]),
 nsec("welding",SPARK,"Welding, pipe & sheet metal","Metals, weld symbols and settings, pipe layout tables and sheet metal pattern cutting.",[
  flex(HB6),
+ flex(guide("Passing the D1.1 Welder Test","For the written exam and the test plate, from AWS D1.1:2020 in plain words: prequalified procedures, electrodes, preheat, fit-up, acceptance limits, symbols, which test covers which work, the bend test, a 30-question practice exam and an open-book tab sheet. Also covers what the Los Angeles (LADBS) exam asks for.","Complete",pdfmeta("guides/d1-1-welder-test.pdf"),"guides/d1-1-welder-test.pdf")),
  flex(guide("Basic Metallurgy for the Trades","What metals are, why they behave the way they do and what heat does to them: steel names, crystals and hardness, heat treatment, corrosion, cracks, welding and weldability, coatings, cutting, drilling and fasteners. Ten metal cards, rigging hardware, reading a mill certificate, California conditions, field failure cases and practice problems. Sources are cited; unconfirmed values are marked.","Draft",pdfmeta("guides/basic-metallurgy.pdf"),"guides/basic-metallurgy.pdf")),
  doc("Welding Settings: Stick, MIG, Flux Core & TIG","Starting amps, volts, wire speed, gas flow and AC balance for all eight plate positions: 3/8 in. steel plate, and 16 gauge steel, stainless and aluminum. Plus filler rods, which knob to turn, and a settings log.","notes/welding-settings.pdf"),
  doc("Suitcase Flux Core on a Stick Machine","How to hook a Miller SuitCase or Lincoln LN-25 wire feeder to a DC stick welder: the four connections, polarity, loading wire, feeder switches, the LN-25 dial formula, starting settings, troubleshooting, and when a stick machine is not acceptable.","notes/suitcase-wire-feeder-setup.pdf"),
@@ -347,6 +350,7 @@ nsec("welding",SPARK,"Welding, pipe & sheet metal","Metals, weld symbols and set
  flex(HB7),
  flex(guide("Geometrical Problems for Sheet Metal Pattern Work","Kittredge's 1917 Chapter IV, complete: rewritten and every figure redrawn. Lines, angles, arcs and circles; regular polygons by compass, triangle and protractor; true and approximate ellipses, arch joints, volutes, spirals and scrolls. Problems 1–85, every number checked by calculation.","Complete",pdfmeta("guides/geometrical-problems-chapter-iv.pdf","after Kittredge, 1917"),"guides/geometrical-problems-chapter-iv.pdf")),
  flex(guide("Principles of Pattern Cutting","Kittredge's 1917 Chapter V, rewritten with every figure redrawn: why patterns are cut the way they are, through parallel-line, radial-line and triangulation development. Follows Chapter IV's geometry; every number checked by calculation.","Complete",pdfmeta("guides/principles-of-pattern-cutting-chapter-v.pdf","after Kittredge, 1917"),"guides/principles-of-pattern-cutting-chapter-v.pdf")),
+ flex(guide("Pattern Problems: Field Essentials, Part A","The patterns a sheet metal or HVAC worker still lays out, from Kittredge's 1917 Chapter VI: roof jacks, elbows, tees, laterals, breeches, hoppers, cones and reducers. 18 worked problems, every pattern computed. Part B, triangulated transitions, is on the way.","Draft",pdfmeta("guides/pattern-problems-chapter-vi-part-a.pdf","after Kittredge, 1917"),"guides/pattern-problems-chapter-vi-part-a.pdf")),
 ]),
 nsec("surveying",LEVEL,"Surveying & layout","Levels, rods, string lines and squaring, with parcel areas and the math and conversions behind them.",[
  doc("Differential Leveling","Carrying and setting up a level, leveling the three-screw head, then backsight, foresight, grade, and cut or fill.","notes/differential-leveling.pdf"),
@@ -368,7 +372,7 @@ nsec("site",SHOVEL,"Site work, concrete & masonry","Trenching, digging, rebar, b
  doc("The Digging Bar","Lift, drop, and let the weight break the ground. Which end to use, drop stroke, prying, tamping and other uses, and staying off buried lines.","notes/digging-bar.pdf"),
  doc("The Wheelbarrow, End to End","Choosing, assembling and loading by weight, then lifting, pushing, slopes and dumping, plus what rides on it for each job.","notes/wheelbarrow.pdf"),
  doc("Tying Rebar","Reading the bar, then the snap, saddle and figure-eight ties hand by hand with the wire path drawn. Plus the steel fixing nipper method, plier setup, which crossings to tie, and building rhythm.","notes/rebar-tying.pdf"),
- doc("Laying Block (Los Angeles)","From bare footing to a grouted, tooled wall, with City of Los Angeles requirements.","notes/laying-block-la.pdf"),
+ doc("Laying Block (Los Angeles)","From bare footing to a grouted, tooled wall, with trowel grip and practice, setting the corner block, City of Los Angeles requirements, and QR codes to videos worth watching.","notes/laying-block-la.pdf"),
  doc("Laying Out Vaults & Manholes","Corners and offsets, spray, shooting grade, EMT reference pins, bedding rock, and dropping the structure on its strings.","notes/vault-manhole-layout.pdf"),
  doc("Finishing the Vault Interior","Clean, ground rod, dry pack the entries, pull and dress conductors, rack on strut with ceramic insulators, and bond everything, lid included.","notes/vault-finishing.pdf"),
  doc("The Speed Square & Rafter Cuts","One triangle, five scales and a pitch number, then the plumb and seat cuts.","notes/speed-square-rafter-cuts.pdf"),
@@ -425,6 +429,10 @@ nsec("writing",PEN,"Writing & rhetoric","How classical and French schooling teac
  doc("The English Ciceronians: A Reader","Thirty-four passages from the 18th-century masters, set out for reading aloud and marking up.","notes/english-ciceronians-reader.pdf"),
  doc("From Choppy to Polished","Writing formal French for English speakers: long sentences, nominalization and connectors.","notes/from-choppy-to-polished-french.pdf"),
  doc("French School Essay Methods, Translated","Dissertation, commentaire, explication linéaire and contraction, from Eduscol guidance and teacher handouts.","notes/french-school-essay-methods.pdf","2nd edition"),
+]),
+nsec("kitchen",KNIFE,"Kitchen & butchery","Breaking big, cheaper cuts down at home, joint by joint and seam by seam.",[
+ doc("Breaking Down a Whole Chicken","Three ways to cut one bird: French off the frame, American at the joints, and the Cantonese bone-in chop rebuilt on the platter. Every cut drawn, with French names, Chinese characters and Jyutping.","notes/chicken-breakdown.pdf"),
+ doc("Breaking Down Five Big Cuts","Pork loin, pork belly, bottom sirloin butt, pork shoulder and beef chuck roll, from the vacuum bag to labeled packages: finding seams, reading the grain, wrapping, cooking temperatures and a yield sheet.","notes/meat-cutting-five-big-cuts.pdf"),
 ]),
 nsec("misc",BULB,"Games, sayings & memory aids","Table games, sayings, mnemonics and a kettlebell plan.",[
  doc("Table Games of the World","Rules and beginner strategy for 14 games, one pull-out chapter each: Belote, Truco, Durak, Big Two, Scopa, dominoes, mahjong, backgammon, Ludo, Go, Xiangqi, Oware (mancala), carrom and cribbage.","notes/table-games-of-the-world.pdf"),
