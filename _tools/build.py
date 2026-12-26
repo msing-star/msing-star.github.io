@@ -378,7 +378,7 @@ nsec("site",SHOVEL,"Site work, concrete & masonry","Trenching, digging, rebar, b
  doc("Tying Rebar","Reading the bar, then the snap, saddle and figure-eight ties hand by hand with the wire path drawn. Plus the steel fixing nipper method, plier setup, which crossings to tie, and building rhythm.","notes/rebar-tying.pdf"),
  doc("Laying Block (Los Angeles)","From bare footing to a grouted, tooled wall, with trowel grip and practice, setting the corner block, City of Los Angeles requirements, and QR codes to videos worth watching.","notes/laying-block-la.pdf"),
  doc("Laying Out Vaults & Manholes","Corners and offsets, spray, shooting grade, EMT reference pins, bedding rock, and dropping the structure on its strings.","notes/vault-manhole-layout.pdf"),
- doc("Finishing the Vault Interior","Clean, ground rod, dry pack the entries, pull and dress conductors, rack on strut with ceramic insulators, and bond everything, lid included.","notes/vault-finishing.pdf"),
+ doc("Finishing the Vault Interior","Clean, ground rod, dry pack the entries, pull and dress conductors, rack on strut with ceramic insulators, and bond everything, lid included. With a labeled photo of a finished 480 V vault.","notes/vault-finishing.pdf"),
  doc("The Speed Square & Rafter Cuts","One triangle, five scales and a pitch number, then the plumb and seat cuts.","notes/speed-square-rafter-cuts.pdf"),
 ]),
 nsec("plans",HAT,"Plans, contracts & scheduling","Drawings, general conditions and the critical path.",[
