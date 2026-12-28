@@ -332,11 +332,12 @@ nsec("instrumentation",WAVE,"Instrumentation, controls & electronics","Measureme
  flex(HB10),
  doc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in"),
 ]),
-nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow and refrigeration.",[
+nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow, refrigeration, brazing and soldering.",[
  flex(HB4),
  flex(HB8),
  flex(HB5),
  doc("Furnace & Condenser Wiring","Wiring a gas furnace to a split-system condenser: the three circuits as one ladder, wire-by-wire lists, thermostat terminals and the C wire, meter checks, sequence of operation, troubleshooting and 30 review questions answered.","notes/furnace-condenser-wiring.pdf"),
+ flex(guide("Soldering, Brazing and Oxyacetylene Welding","Joining copper tube, refrigerant lines and steel with a torch: joint prep, nitrogen purge, brazing and soldering step by step, reading the heat, choosing filler, setting up the rig, tip charts, welding and cutting torches, and running a bead. Then why each fuel burns as hot as it does, what flux is made of, troubleshooting and safety.","Complete",pdfmeta("guides/soldering-brazing-oxyacetylene.pdf"),"guides/soldering-brazing-oxyacetylene.pdf")),
 ]),
 nsec("plants",PLANT,"Industrial Plants","How big process plants work, unit by unit, and what they are called in the field.",[
  doc("How an Oil Refinery Works","Crude to gasoline, jet and diesel, one unit per page: crude and vacuum towers, coker, cat cracker, alky, hydrotreaters, hydrocracker, reformer, gas plants, hydrogen and sulfur, tanks and blending, octane vs. cetane, power, relief and flare. Also a skyline chart for naming units, 100 barrels traced through the plant, corrosion, molecule drawings, hazards and notes for trades.","notes/refinery-operations.pdf"),
@@ -349,9 +350,9 @@ nsec("plants",PLANT,"Industrial Plants","How big process plants work, unit by un
 ]),
 nsec("welding",SPARK,"Welding, pipe & sheet metal","Metals, weld symbols and settings, pipe layout tables and sheet metal pattern cutting.",[
  flex(HB6),
- flex(guide("Passing the D1.1 Welder Test","For the written exam and the test plate, from AWS D1.1:2020 in plain words: prequalified procedures, electrodes, preheat, fit-up, acceptance limits, symbols, which test covers which work, the bend test, a 30-question practice exam and an open-book tab sheet. Also covers what the Los Angeles (LADBS) exam asks for.","Complete",pdfmeta("guides/d1-1-welder-test.pdf"),"guides/d1-1-welder-test.pdf")),
+ flex(guide("Passing the D1.1 Welder Test","For the written exam and the test plate, from AWS D1.1:2020 in plain words: the parts of a weld, prequalified procedures, electrodes, preheat, fit-up, acceptance limits, symbols, which test covers which work, the bend test, a 30-question practice exam and an open-book tab sheet. Also covers what the Los Angeles (LADBS) exam asks for.","Complete",pdfmeta("guides/d1-1-welder-test.pdf"),"guides/d1-1-welder-test.pdf")),
  flex(guide("Basic Metallurgy for the Trades","What metals are, why they behave the way they do and what heat does to them: steel names, crystals and hardness, heat treatment, corrosion, cracks, welding and weldability, coatings, cutting, drilling and fasteners. Ten metal cards, rigging hardware, reading a mill certificate, California conditions, field failure cases and practice problems. Sources are cited; unconfirmed values are marked.","Draft",pdfmeta("guides/basic-metallurgy.pdf"),"guides/basic-metallurgy.pdf")),
- doc("Welding Settings: Stick, MIG, Flux Core & TIG","Starting amps, volts, wire speed, gas flow and AC balance for all eight plate positions: 3/8 in. steel plate, and 16 gauge steel, stainless and aluminum. Plus filler rods, which knob to turn, and a settings log.","notes/welding-settings.pdf"),
+ doc("Welding Settings: Stick, MIG, Flux Core & TIG","Starting amps, volts, wire speed, gas flow and AC balance for all eight plate positions: 3/8 in. steel plate, and 16 gauge steel, stainless and aluminum. Plus filler rods, the parts of a weld, a MIG rule for going from thickness to amps to wire speed, which knob to turn, and a settings log.","notes/welding-settings.pdf"),
  doc("Suitcase Flux Core on a Stick Machine","How to hook a Miller SuitCase or Lincoln LN-25 wire feeder to a DC stick welder: the four connections, polarity, loading wire, feeder switches, the LN-25 dial formula, starting settings, troubleshooting, and when a stick machine is not acceptable.","notes/suitcase-wire-feeder-setup.pdf"),
  doc("Flux Core Tips and Tricks","How self-shielded flux core differs from MIG: reading the slag, stick-out, drag angle, which way to point the gun uphill, bad fit-up and wire poke-through, starts and stops, heat and gloves, a fix-the-bead table, and practice drills.","notes/flux-core-tips.pdf"),
  flex(HB7),
