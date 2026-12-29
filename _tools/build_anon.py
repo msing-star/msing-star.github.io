@@ -117,6 +117,10 @@ def main():
     side = b.SIDE
     # Drop the store section and any card that links an excluded file.
     side = re.sub(r'<h2 id="cards".*?</article>\n', '', side, flags=re.S)
+    # The library's own sticker store. Its address comes from the deploy secret, so it is never written here.
+    owner = os.environ.get('REPO', '').split('/')[0].lower()
+    shop = f'<a href="https://www.stickermule.com/{owner}" target="_blank" rel="noopener" style="{b.BTN_LIGHT}">Shop on Sticker Mule</a>' if owner else ''
+    side = side.replace('<!--more-->', shop)
     def keep(m):
         a = m.group(0)
         return '' if any(x in a for x in EXCLUDE) or 'zazzle' in a.lower() else a
