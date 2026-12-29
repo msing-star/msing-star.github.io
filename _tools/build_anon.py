@@ -22,7 +22,7 @@ EXCLUDE = {
     'guides/electronic-devices-course-notes.pdf',     # names the instructor and course
 }
 # Text cut out of PDFs wherever it appears (longest first).
-REDACT = ['Jim Uranga, ', ' (Mt. San Antonio College)', 'and on Joe Denny’s lectures.', 'and on Joe Denny\'s lectures.', 'Joe Denny’s', 'Joe Denny\'s', 'Joe Denny', 'Compiled by Allen Quach', 'Allen Ly Quach', 'Allen Quach', 'Quach', '郭李德', 'Uranga', 'Covina', 'msing-star']
+REDACT = [', matched to the IBEW-NEC Calcs 2026 workbook', 'IBEW-NEC Calcs 2026', 'Jim Uranga, ', ' (Mt. San Antonio College)', 'and on Joe Denny’s lectures.', 'and on Joe Denny\'s lectures.', 'Joe Denny’s', 'Joe Denny\'s', 'Joe Denny', 'Compiled by Allen Quach', 'Allen Ly Quach', 'Allen Quach', 'Quach', '郭李德', 'Uranga', 'Covina', 'msing-star']
 # Anything matching this in the finished output blocks publishing.
 BLOCK = re.compile(
     r'Quach|郭李德|Uranga|Denny|Covina|msing|linkedin\.com|zazzle|Local 11|Taft Electric|'
@@ -117,10 +117,6 @@ def main():
     side = b.SIDE
     # Drop the store section and any card that links an excluded file.
     side = re.sub(r'<h2 id="cards".*?</article>\n', '', side, flags=re.S)
-    # The library's own sticker store. Its address comes from the deploy secret, so it is never written here.
-    owner = os.environ.get('REPO', '').split('/')[0].lower()
-    shop = f'<a href="https://www.stickermule.com/{owner}" target="_blank" rel="noopener" style="{b.BTN_LIGHT}">Shop on Sticker Mule</a>' if owner else ''
-    side = side.replace('<!--more-->', shop)
     def keep(m):
         a = m.group(0)
         return '' if any(x in a for x in EXCLUDE) or 'zazzle' in a.lower() else a
