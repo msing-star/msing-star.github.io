@@ -22,10 +22,10 @@ EXCLUDE = {
     'guides/electronic-devices-course-notes.pdf',     # names the instructor and course
 }
 # Text cut out of PDFs wherever it appears (longest first).
-REDACT = [', matched to the IBEW-NEC Calcs 2026 workbook', 'IBEW-NEC Calcs 2026', 'Jim Uranga, ', ' (Mt. San Antonio College)', 'and on Joe Denny’s lectures.', 'and on Joe Denny\'s lectures.', 'Joe Denny’s', 'Joe Denny\'s', 'Joe Denny', 'Compiled by Allen Quach', 'Allen Ly Quach', 'Allen Quach', 'Quach', '郭李德', 'Uranga', 'Covina', 'msing-star']
+REDACT = [', matched to the IBEW-NEC Calcs 2026 workbook', 'IBEW-NEC Calcs 2026', 'Jim Uranga, ', ' (Mt. San Antonio College)', ', Mt. San Antonio College', 'Mt. San Antonio College', 'and on Joe Denny’s lectures.', 'and on Joe Denny\'s lectures.', 'Joe Denny’s', 'Joe Denny\'s', 'Joe Denny', 'Compiled by Allen Quach', 'Allen Ly Quach', 'Allen Quach', 'Quach', '郭李德', 'Uranga', 'Covina', 'msing-star']
 # Anything matching this in the finished output blocks publishing.
 BLOCK = re.compile(
-    r'Quach|郭李德|Uranga|Denny|Covina|msing|linkedin\.com|zazzle|Local 11|Taft Electric|'
+    r'Quach|郭李德|Uranga|Denny|San Antonio College|ELEC ?54A|Covina|msing|linkedin\.com|zazzle|Local 11|Taft Electric|'
     r"\bAl's\b|"
     r'175770|59435|48366|2276925|2412239|265413390508|602298498|'
     r'\bAllen\b(?![- ]?(?:Bradley|wrench|key|head|screw))', re.I)
@@ -38,6 +38,13 @@ def scrub_pdf(src, dst):
         for term in REDACT:
             for r in page.search_for(term):
                 page.add_redact_annot(r, fill=(1, 1, 1)); hit = True
+        # Course number: blank it by whole words (phrase search can be a letter off in justified text).
+        words = page.get_text('words')
+        for a, b in zip(words, words[1:]):
+            if a[4] == 'ELEC' and b[4].startswith('54A') and a[5:7] == b[5:7]:
+                for w in (a, b):
+                    page.add_redact_annot(pymupdf.Rect(w[0] + .3, w[1] + 1, w[2] - .3, w[3] - 1), fill=(1, 1, 1))
+                hit = True
         if hit:
             page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE)
     title = (d.metadata or {}).get('title', '')
