@@ -443,6 +443,7 @@ nsec("bio",FLASK,"Chemistry & biochemistry","Pre-med and organic chemistry memor
  doc("Periodic Table (Short Form)","Name, symbol and mass for every element on one sheet.","notes/periodic-table-a3.pdf","A3 landscape"),
  doc("Acid Strength & pKa","A dozen anchor pKa values that let you predict organic mechanisms instead of memorizing them.","notes/pka-field-guide.pdf"),
  doc("Organic Chemistry: Short Guides","Nine short guides in teaching order: pKa, solvents, carbocations and radicals, SN1/SN2/E1/E2, spectroscopy, aromaticity, EAS, the carbonyl ladder and a reagent table.","notes/organic-chemistry-short-guides.pdf","duplex"),
+ doc("Modern Organic Synthesis","What working chemists use now, and why: the classics that survived, cross-coupling, metathesis, asymmetric and organocatalysis, C–H functionalization, photoredox and electrochemistry, click chemistry, enzymes, flow and skeletal editing. Drawn reaction schemes, a guide to choosing a method, a comparison table and a 16-question quiz with answers.","notes/modern-organic-synthesis.pdf"),
  doc("Amino Acids: The 20 Structures","Letter, code, name and side chain for all 20, drawn as at pH 7.","notes/amino-acids.pdf"),
  doc("Biochemistry: Short Guides","Six short guides: side-chain pKas, enzyme inhibition, coenzymes, energy currency, committed steps and the genetic code.","notes/biochemistry-short-guides.pdf","duplex"),
  doc("Metabolic Pathways","Structure after every step: glycolysis, citric acid cycle and more, with enzyme, cofactors and reaction type on each card.","notes/metabolic-pathways.pdf"),
