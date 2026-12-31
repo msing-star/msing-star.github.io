@@ -355,10 +355,11 @@ nsec("instrumentation",WAVE,"Instrumentation, controls & electronics","Measureme
  flex(HB10),
  doc("Pressure Conversion Card","PSI, bar, kPa, inH₂O, inHg and atm: multiply the row you have to get the column you want.","guides/pressure-reference-card.pdf","11 × 8.5 in"),
 ]),
-nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow, refrigeration, brazing and soldering.",[
+nsec("water",DROP,"Water & HVACR","Drinking water operations, backflow, refrigeration, HVAC terms, brazing and soldering.",[
  flex(HB4),
  flex(HB8),
  flex(HB5),
+ flex(guide("HVAC Terminology by Sector","The words of the trade in plain terms, for electricians and instrument techs: the refrigeration cycle, superheat and subcooling, then residential, commercial and industrial systems. Thermostat terminals, the gas furnace sequence, VAV and chilled water, BAS points and protocols, 4–20 mA and PID, nameplate terms (MCA, MOCP, RLA), and an acronym index.","Complete",pdfmeta("guides/hvac-terminology.pdf"),"guides/hvac-terminology.pdf")),
  doc("Furnace & Condenser Wiring","Wiring a gas furnace to a split-system condenser: the three circuits as one ladder, wire-by-wire lists, thermostat terminals and the C wire, meter checks, sequence of operation, troubleshooting and 30 review questions answered.","notes/furnace-condenser-wiring.pdf"),
  flex(guide("Soldering, Brazing and Oxyacetylene Welding","Joining copper tube, refrigerant lines and steel with a torch: joint prep, nitrogen purge, brazing and soldering step by step, reading the heat, choosing filler, setting up the rig, tip charts, welding and cutting torches, and running a bead. Then why each fuel burns as hot as it does, what flux is made of, troubleshooting and safety.","Complete",pdfmeta("guides/soldering-brazing-oxyacetylene.pdf"),"guides/soldering-brazing-oxyacetylene.pdf")),
 ]),
@@ -472,16 +473,17 @@ nsec("kitchen",KNIFE,"Kitchen & butchery","Breaking big, cheaper cuts down at ho
  doc("Breaking Down a Whole Chicken","Three ways to cut one bird: French off the frame, American at the joints, and the Cantonese bone-in chop rebuilt on the platter. Every cut drawn, with French names, Chinese characters and Jyutping.","notes/chicken-breakdown.pdf"),
  doc("Breaking Down Five Big Cuts","Pork loin, pork belly, bottom sirloin butt, pork shoulder and beef chuck roll, from the vacuum bag to labeled packages: finding seams, reading the grain, wrapping, cooking temperatures and a yield sheet.","notes/meat-cutting-five-big-cuts.pdf"),
 ]),
-nsec("misc",BULB,"Games, art, sayings & memory aids","Table games, paint mixing, sayings, mnemonics, a kettlebell plan and back exercises.",[
+nsec("misc",BULB,"Games, art, sayings & memory aids","Table games, paint mixing, sayings, story tropes, mnemonics, a kettlebell plan and back exercises.",[
  doc("Table Games of the World","Rules and beginner strategy for 14 games, one pull-out chapter each: Belote, Truco, Durak, Big Two, Scopa, dominoes, mahjong, backgammon, Ludo, Go, Xiangqi, Oware (mancala), carrom and cribbage.","notes/table-games-of-the-world.pdf"),
  doc("Hong Kong Mahjong: A Complete Guide","The Cantonese game from the tiles up: setup, play, faan scoring with worked hands, strategy, card-game equivalents, history and table talk with Jyutping, plus practice problems, a quick reference and a score sheet.","notes/hong-kong-mahjong.pdf"),
  doc("Oil Paint Palettes for Skin Tones","A seven-tube starter palette and the four-tube Zorn palette: each paint from the tube and mixed with white, with pigment codes, plus light, mid-tone and shadow mixes for fair to deep skin.","notes/oil-paint-skin-tones.pdf"),
  doc("Sacred Sayings in Everyday Speech","Christian, Islamic, Hindu, Buddhist and Chinese sayings that live on in everyday speech, compared by region, by shared idea and across ten topics such as luck, money and guests, with a chapter on Kant and top-50 lists for four religions. Clickable contents and bookmarks. A companion to What the Idioms Say.","notes/sacred-sayings-everyday-speech.pdf"),
+ doc("Romance Tropes Around the World","The familiar love-story patterns and which ones each region leans on: how couples meet, what keeps them apart, the few real counts that exist, ratings for 17 regions from Korea to Latin America, and a typical story and example titles for each. The ratings are an AI's judgment of popular fiction, not measured data.","notes/romance-tropes.pdf"),
  doc("Morse Code Cards","Cut-out flash cards in Koch order for learning by sound.","notes/morse-code-cards.pdf"),
  doc("NATO Phonetic Alphabet","A four-scene story mnemonic for Alfa through Zulu.","notes/nato-alphabet-story.pdf"),
  doc("Misleading Names","Terms in math, statistics, physics, electricity, chemistry, biology and earth science whose names point the wrong way.","notes/misleading-names.pdf"),
  doc("Kettlebell Field Guide","Core, posture and shoulder strength for overhead work: 15 moves ranked, form cues, safety notes for the back and rotator cuff, and a 3-day week.","notes/kettlebell-field-guide.pdf"),
- doc("Lower Back Exercise Package","A neurosurgeon's exercise handout redrawn, with what each move is for, then Stuart McGill's Big Three step by step, hip stretches, nerve flossing, walking, what to leave out, a combined program and a four-week log. General education, not a prescription: after disc surgery, get your surgeon's approval first.","notes/lower-back-exercises.pdf"),
+ doc("Lower Back Exercise Package","A neurosurgeon's exercise handout redrawn, with what each move is for, then Stuart McGill's Big Three step by step, hip stretches, nerve flossing, walking, what to leave out, a combined program and a four-week log. A prevention section adds kettlebells and weights: lift-by-lift steps, starting weights, a twelve-week plan and a lifting log. General education, not a prescription: after disc surgery, get your surgeon's approval first, especially before lifting.","notes/lower-back-exercises.pdf"),
 ]),
 ]
 JUMP='<nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:8px">'+''.join('<a href="#%s" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #B7C0CC;background:#FFFFFF;color:#1C2430;font-size:13px;font-weight:600;text-decoration:none">%s</a>'%re.search(r'<h2 id="([^"]+)".*?</svg>(.*?)</h2>',x,re.S).groups() for x in NS)+'</nav>'
