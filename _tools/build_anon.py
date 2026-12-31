@@ -21,12 +21,14 @@ EXCLUDE = {
     'guides/elec54a-industrial-electronics.pdf',      # names the instructor throughout
     'guides/electronic-devices-course-notes.pdf',     # names the instructor and course
 }
+# Files with a separate, already-cleaned copy to use here instead of the posted one.
+OVERRIDE = {'notes/lower-back-exercises.pdf': os.path.join(HERE, 'clean', 'lower-back-exercises.pdf')}
 # Text cut out of PDFs wherever it appears (longest first).
 REDACT = [', matched to the IBEW-NEC Calcs 2026 workbook', 'IBEW-NEC Calcs 2026', 'Jim Uranga, ', ' (Mt. San Antonio College)', ', Mt. San Antonio College', 'Mt. San Antonio College', 'and on Joe Denny’s lectures.', 'and on Joe Denny\'s lectures.', 'Joe Denny’s', 'Joe Denny\'s', 'Joe Denny', 'Compiled by Allen Quach', 'Allen Ly Quach', 'Allen Quach', 'Quach', '郭李德', 'Uranga', 'Covina', 'msing-star']
 # Anything matching this in the finished output blocks publishing.
 BLOCK = re.compile(
     r'Quach|郭李德|Uranga|Denny|San Antonio College|ELEC ?54A|Covina|msing|linkedin\.com|zazzle|Local 11|Taft Electric|'
-    r"\bAl's\b|"
+    r"\bAl's\b|Lew B\.? Disney|Dr\.? Disney|Disney, MD|"
     r'175770|59435|48366|2276925|2412239|265413390508|602298498|'
     r'\bAllen\b(?![- ]?(?:Bradley|wrench|key|head|screw))', re.I)
 
@@ -110,7 +112,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(SRC, 'guides', '*.pdf')) + glob.glob(os.path.join(SRC, 'notes', '*.pdf'))):
         rel = os.path.relpath(f, SRC).replace(os.sep, '/')
         if rel not in EXCLUDE:
-            scrub_pdf(f, os.path.join(OUT, rel))
+            scrub_pdf(OVERRIDE.get(rel, f), os.path.join(OUT, rel))
     for f in sorted(glob.glob(os.path.join(SRC, 'guides', '*.xlsx')) + glob.glob(os.path.join(SRC, 'notes', '*.xlsx'))):
         rel = os.path.relpath(f, SRC).replace(os.sep, '/')
         if rel not in EXCLUDE:
