@@ -174,7 +174,6 @@ SIDE=f'''<aside id="guides" style="flex:1 1 280px;display:flex;flex-direction:co
 {HB6}
 {HB7}
 {HB12}
-{HB13}
 {HB8}
 {HB9}
 <p style="margin:8px 0 0;font-size:13px;font-weight:600;color:#1C2430">Study companions I'm working from</p>
@@ -249,7 +248,7 @@ page=f'''<!doctype html>
 {"".join(S)}
 </main>
 {SIDE}
-<footer style="flex:1 1 100%;border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Last updated December 2026. Use the “Verify” links to check a certification directly with the issuing agency.</footer>
+<footer style="flex:1 1 100%;border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Last updated January 2027. Use the “Verify” links to check a certification directly with the issuing agency.</footer>
 </div>
 </div>
 </body>
@@ -297,6 +296,7 @@ def addkw(html):
     return _re.sub(r'<article\b.*?</article>',f,html,flags=_re.S)
 SIGMA='<path d="M18 4H6l6 8-6 8h12"/>'
 BOLT='<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
+DUMBBELL='<path d="M6 6v12M3 9v6M18 6v12M21 9v6M6 12h12"/>'
 SHOVEL='<path d="M14 3l7 7M17.5 6.5l-8 8"/><path d="M9.5 14.5l-4 1-2.5 5.5 5.5-2.5 1-4"/>'
 HAT='<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/>'
 HOOK='<path d="M12 2v9"/><path d="M12 11a4 4 0 1 1-4 4"/><path d="M9 2h6"/>'
@@ -310,9 +310,8 @@ PLANT='<path d="M3 21h18"/><path d="M5 21V9h4v12M9 21v-7h5v7"/><path d="M17 21V4
 SIGNAL='<circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>'
 TOWER='<path d="M12 2 7 22M12 2l5 20M5 8h14M4 13h16M9.5 13l6 9M14.5 13l-6 9"/>'
 NS=[
-nsec("electrical",BOLT,"Electrical & power","Conduit, strut, grounding, circuits and loads, standby power and lighting controls.",[
+nsec("electrical",BOLT,"Electrical & power","Conduit, strut, grounding, circuits and loads, and standby power.",[
  flex(HB0),
- flex(HB9),
  flex(guide("What You Can Build With Unistrut","1-5/8 in. strut for the field: channel, fittings, nuts, bolts and torque, joining and splicing members, knockout spacing for conduit on strut, beam loads and full conduit racks, anchors, hanging trapezes, seismic bracing and hard limits, then a build list for electrical, plumbing and HVAC with six worked builds, including a rolling shop cage. Unistrut and B-Line tables, a cross-reference and a part number index. Values still to confirm are marked and listed.","Complete",pdfmeta("guides/unistrut-guide.pdf"),"guides/unistrut-guide.pdf")),
  doc("Bender Handle Stickers: Print Files","Offset tables to stick on a 3/4 in. or 1 in. EMT hand bender. Sticker 1: 30° and 45°. Sticker 2: 22.5° and fractions to decimals. 2.75 × 7 in., white and black on clear vinyl, with a sheet of instructions for the print shop.","guides/bender-sticker-printing-instructions.pdf",more=[("Sticker 1","guides/bender-sticker-1-print-file.pdf"),("Sticker 2","guides/bender-sticker-2-print-file.pdf")]),
  flex(guide("Field Guide: Which Phase or Leg Is This Circuit On?","Two quick methods for finding a panel circuit's phase without dividing: the digit-sum method for 3-phase panels (with a speed drill for circuits 43–84) and the last-digit flip for 120/240 V split-phase panels.","Complete",pdfmeta("guides/panel-phase-field-guide.pdf"),"guides/panel-phase-field-guide.pdf")),
@@ -330,9 +329,10 @@ nsec("high-voltage",TOWER,"High voltage & transformers","Transformer connections
  flex(HB13),
  doc("How an Electrical Substation Works","From the dead-end to the feeders, one topic per page: reading a one-line, bus layouts, transformers, breakers and disconnects, CTs and PTs, lightning and insulators, protection zones, the control house and battery, grounding, building and testing. Includes a one-line to practice on, the Mesa Substation case study, a worked load and fault check, hazards and notes for trades.","notes/electrical-substation.pdf"),
 ]),
-nsec("low-voltage",SIGNAL,"Low Voltage","Access control and fire alarm: the doors, devices, cable and panels.",[
- flex(guide("Low-Voltage Access Controls and the Modern Door","For California electricians and installers, in six parts: the opening, the devices, the rules, building it, the doors and proving it. Starts with the door as a system, from hinges and latches to the controller. Strikes, maglocks, electrified locks and latch retraction, door contacts, readers (OSDP and Wiegand), cable and voltage drop, power supplies and batteries, egress rules from the 2025 California Building Code, lockdown and fire alarm release. Eight example doors wired and tested, troubleshooting, a rough-in chapter for the crew that sets the boxes and pipe (aluminum mullions, block walls, hollow metal frames), and pull-out references. Items still to confirm are listed at the back.","Complete",pdfmeta("guides/low-voltage-access-controls.pdf"),"guides/low-voltage-access-controls.pdf")),
+nsec("low-voltage",SIGNAL,"Low Voltage","Access control, fire alarm and lighting controls: the devices, cable and panels.",[
+ flex(guide("Low-Voltage Access Controls and the Modern Door","For California electricians and installers, in six parts: the opening, the devices, the rules, building it, the doors and gates, and proving it. Starts with the door as a system, from hinges and latches to the controller. Strikes, maglocks, electrified locks and latch retraction, door contacts, readers (OSDP and Wiegand), cable and voltage drop, power supplies and batteries, egress rules from the 2025 California Building Code, lockdown and fire alarm release. The access cabinet board by board (Mercury, Genetec, Software House), adding access control to an old door, and a rough-in chapter for the crew that sets the boxes and pipe. Eight example doors wired and tested, then gates, barrier arms and turnstiles, troubleshooting and pull-out references. Items still to confirm are listed at the back.","Complete",pdfmeta("guides/low-voltage-access-controls.pdf"),"guides/low-voltage-access-controls.pdf")),
  flex(guide("Fire Alarm Field Guide: Chapters 1 to 11","For California electricians on new construction, built on NFPA 72-2025 and the 2025 California codes: how a system fits together, circuits and supervision, cable and raceway, a rough-in guide with box sizes and heights, pull stations, heat and smoke detectors, duct detectors, sprinkler monitoring, relays, doors, fans and elevators, batteries, horn and strobe voltage drop, addressable loops and isolators, and monitor, control and zone modules. Real wiring diagrams and worked examples. The first 11 of 21 planned chapters; items still to confirm are listed at the back.","Draft",pdfmeta("guides/fire-alarm-field-guide.pdf"),"guides/fire-alarm-field-guide.pdf")),
+ flex(HB9),
 ]),
 nsec("rooms",ROOM,"Electrical rooms, block walls & inspections","City of Los Angeles room requirements and inspections, and getting conduit and boxes into masonry.",[
  flex(guide("LADBS Best Practices: Pre-Inspection Walk & Six Hold Points","A rough-in walk before the inspector arrives (raceways, fill, boxes, branch circuits, feeders, grounding, fire alarm), then six hold points from underground to final, built from the 2023 LADBS correction list.","Complete",pdfmeta("guides/ladbs-pre-inspection-and-hold-points.pdf"),"guides/ladbs-pre-inspection-and-hold-points.pdf")),
@@ -374,7 +374,7 @@ nsec("plants",PLANT,"Industrial Plants","How big process plants work, unit by un
 nsec("welding",SPARK,"Welding, pipe & sheet metal","Metals, weld symbols and settings, pipe layout tables and sheet metal pattern cutting.",[
  flex(HB6),
  flex(guide("Passing the D1.1 Welder Test","For the written exam and the test plate, from AWS D1.1:2020 in plain words: the parts of a weld, prequalified procedures, electrodes, preheat, fit-up, acceptance limits, symbols, which test covers which work, the bend test, a 30-question practice exam and an open-book tab sheet. Also covers what the Los Angeles (LADBS) exam asks for.","Complete",pdfmeta("guides/d1-1-welder-test.pdf"),"guides/d1-1-welder-test.pdf")),
- flex(guide("Basic Metallurgy for the Trades","What metals are, why they behave the way they do and what heat does to them: steel names, crystals and hardness, heat treatment, casting and mill defects, corrosion, cracks, wear and galling, welding and weldability, coatings, cutting, drilling and fasteners. Eleven metal cards, rigging hardware, reading a mill certificate, California conditions, field failure cases and practice problems. Sources are cited; unconfirmed values are marked. The rigging chapter is not for lifting until a qualified rigger has checked it.","Complete",pdfmeta("guides/basic-metallurgy.pdf"),"guides/basic-metallurgy.pdf")),
+ flex(guide("Basic Metallurgy for the Trades","What metals are, why they behave the way they do and what heat does to them: steel names, crystals and hardness, heat treatment, spring and tool steel, casting and mill defects, corrosion, cracks, wear and galling, welding and weldability, coatings, cutting, drilling and fasteners, and which tube and pipe bends best. Eleven metal cards, rigging hardware, reading a mill certificate, California conditions, field failure cases and practice problems. Sources are cited; unconfirmed values are marked. The rigging chapter is not for lifting until a qualified rigger has checked it.","Complete",pdfmeta("guides/basic-metallurgy.pdf"),"guides/basic-metallurgy.pdf")),
  doc("Welding Settings: Stick, MIG, Flux Core & TIG","Starting amps, volts, wire speed, gas flow and AC balance for all eight plate positions: 3/8 in. steel plate, and 16 gauge steel, stainless and aluminum. Plus filler rods, the parts of a weld, a MIG rule for going from thickness to amps to wire speed, which knob to turn, and a settings log.","notes/welding-settings.pdf"),
  doc("Suitcase Flux Core on a Stick Machine","How to hook a Miller SuitCase or Lincoln LN-25 wire feeder to a DC stick welder: the four connections, polarity, loading wire, feeder switches, the LN-25 dial formula, starting settings, troubleshooting, and when a stick machine is not acceptable.","notes/suitcase-wire-feeder-setup.pdf"),
  doc("Flux Core Tips and Tricks","How self-shielded flux core differs from MIG: reading the slag, stick-out, drag angle, which way to point the gun uphill, bad fit-up and wire poke-through, starts and stops, heat and gloves, a fix-the-bead table, and practice drills.","notes/flux-core-tips.pdf"),
@@ -431,6 +431,8 @@ nsec("math",SIGMA,"Mathematics","Engineering math guides with worked examples an
  doc("Linear Algebra: A Deep Dive","Picture first, then vocabulary, procedure and boxed worked examples, with the usual traps.","notes/linear-algebra-deep-dive.pdf"),
  doc("Linear Algebra, Made Physical","Linear algebra taught through quantum mechanics and the experiments that confirmed it: bases, projections, eigenvalues, Hermitian and unitary matrices.","notes/linear-algebra-made-physical.pdf"),
  doc("Vector Calculus: A Working Guide","What each operator measures, the equation sheet, worked problems and traps; the big theorems as one idea.","notes/vector-calculus.pdf","color"),
+ doc("The Circle, the Triangle, and the Derivative","Why the area of a circle is a triangle and its derivative is the circumference, one idea and one picture per page. Starts with Calculus I, repeats it in vector calculus, then goes past round shapes: insulation on duct, filling tanks, drops and bubbles, light spreading out, and scaling. Nine problems with answers. The white version saves ink.","notes/circle-triangle-derivative.pdf","color",[("White paper version","notes/circle-triangle-derivative-white.pdf")]),
+ doc("Lagrange Multipliers in the Trades","Getting the best result under a limit, and what the multiplier tells you: budgets, the fastest route, parallel circuits, loading two chillers, tank shape, survey adjustment, crashing a schedule and forces in mechanics. Seven practice problems with answers.","notes/lagrange-multipliers.pdf"),
  doc("Differential Equations: A Deep Dive","Methods, pictures and worked examples, starting from the capacitor equation, and where people lose points.","notes/differential-equations.pdf"),
  doc("Laplace and Inverse Laplace Transforms","Turn a function of time into algebra in s, solve there and come back, with RLC, RC and RL circuit sections.","notes/laplace-transforms.pdf","duplex color"),
  doc("SVD & QM Eigenvectors","Singular value decomposition step by step, the same eigenvector machinery in quantum mechanics, and 12 practice problems with an answer key.","notes/svd-qm-eigenvectors.pdf"),
@@ -473,8 +475,13 @@ nsec("kitchen",KNIFE,"Kitchen & butchery","Breaking big, cheaper cuts down at ho
  doc("Breaking Down a Whole Chicken","Three ways to cut one bird: French off the frame, American at the joints, and the Cantonese bone-in chop rebuilt on the platter. Every cut drawn, with French names, Chinese characters and Jyutping.","notes/chicken-breakdown.pdf"),
  doc("Breaking Down Five Big Cuts","Pork loin, pork belly, bottom sirloin butt, pork shoulder and beef chuck roll, from the vacuum bag to labeled packages: finding seams, reading the grain, wrapping, cooking temperatures and a yield sheet.","notes/meat-cutting-five-big-cuts.pdf"),
 ]),
-nsec("misc",BULB,"Games, art, sayings & memory aids","Table games, paint mixing, sayings, story tropes, mnemonics, a kettlebell plan and back exercises.",[
- doc("Table Games of the World","Rules and beginner strategy for 14 games, one pull-out chapter each: Belote, Truco, Durak, Big Two, Scopa, dominoes, mahjong, backgammon, Ludo, Go, Xiangqi, Oware (mancala), carrom and cribbage.","notes/table-games-of-the-world.pdf"),
+nsec("fitness",DUMBBELL,"Fitness","Strength training and back care, with drawings of every move.",[
+ doc("Kettlebell Field Guide","Core, posture and shoulder strength for overhead work, redrawn with step-by-step figures that shade the working muscles: 15 kettlebell moves ranked, 8 bodyweight moves, a chart of which move works what, safety notes for the back and rotator cuff, and a 3-day week with a log. After disc surgery, get cleared by your surgeon or physical therapist first.","notes/kettlebell-field-guide.pdf"),
+ doc("Barbell Field Guide","Six big lifts step by step: back squat, deadlift, bench press, barbell row, overhead press and pull-up. Muscles shaded on every figure, common faults and fixes, easier versions, three add-ons, rack safety, plate-loading and warm-up tables, and a two-workout plan with a back-friendly version. After disc surgery, get cleared by your surgeon or physical therapist first.","notes/barbell-field-guide.pdf"),
+ doc("Lower Back Exercise Package","Exercises for the lower back and spine: a neurosurgeon's handout redrawn, with what each move is for, then Stuart McGill's Big Three step by step, hip stretches, nerve flossing, walking, what to leave out, a combined program and a four-week log. A prevention section adds kettlebells and weights: lift-by-lift steps, starting weights, a twelve-week plan and a lifting log. General education, not a prescription: after disc surgery, get your surgeon's approval first, especially before lifting.","notes/lower-back-exercises.pdf"),
+]),
+nsec("misc",BULB,"Games, art, sayings & memory aids","Table games, paint mixing, sayings, story tropes and mnemonics.",[
+ doc("Table Games of the World","Rules and beginner strategy for 19 games, in pull-out chapters. Cards: Scopa, Durak, Big Two, cribbage, Truco, Belote, Tysiacha, piquet and gin rummy. Tiles and dice: dominoes, mahjong and liar's dice. Boards: Ludo, backgammon, Tavli, Oware (mancala), Go, Xiangqi and carrom. Opens with how to choose a game, what to buy and the skills that carry over.","notes/table-games-of-the-world.pdf"),
  doc("Hong Kong Mahjong: A Complete Guide","The Cantonese game from the tiles up: setup, play, faan scoring with worked hands, strategy, card-game equivalents, history and table talk with Jyutping, plus practice problems, a quick reference and a score sheet.","notes/hong-kong-mahjong.pdf"),
  doc("Oil Paint Palettes for Skin Tones","A seven-tube starter palette and the four-tube Zorn palette: each paint from the tube and mixed with white, with pigment codes, plus light, mid-tone and shadow mixes for fair to deep skin.","notes/oil-paint-skin-tones.pdf"),
  doc("Sacred Sayings in Everyday Speech","Christian, Islamic, Hindu, Buddhist and Chinese sayings that live on in everyday speech, compared by region, by shared idea and across ten topics such as luck, money and guests, with a chapter on Kant and top-50 lists for four religions. Clickable contents and bookmarks. A companion to What the Idioms Say.","notes/sacred-sayings-everyday-speech.pdf"),
@@ -482,8 +489,6 @@ nsec("misc",BULB,"Games, art, sayings & memory aids","Table games, paint mixing,
  doc("Morse Code Cards","Cut-out flash cards in Koch order for learning by sound.","notes/morse-code-cards.pdf"),
  doc("NATO Phonetic Alphabet","A four-scene story mnemonic for Alfa through Zulu.","notes/nato-alphabet-story.pdf"),
  doc("Misleading Names","Terms in math, statistics, physics, electricity, chemistry, biology and earth science whose names point the wrong way.","notes/misleading-names.pdf"),
- doc("Kettlebell Field Guide","Core, posture and shoulder strength for overhead work: 15 moves ranked, form cues, safety notes for the back and rotator cuff, and a 3-day week.","notes/kettlebell-field-guide.pdf"),
- doc("Lower Back Exercise Package","A neurosurgeon's exercise handout redrawn, with what each move is for, then Stuart McGill's Big Three step by step, hip stretches, nerve flossing, walking, what to leave out, a combined program and a four-week log. A prevention section adds kettlebells and weights: lift-by-lift steps, starting weights, a twelve-week plan and a lifting log. General education, not a prescription: after disc surgery, get your surgeon's approval first, especially before lifting.","notes/lower-back-exercises.pdf"),
 ]),
 ]
 JUMP='<nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:8px">'+''.join('<a href="#%s" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #B7C0CC;background:#FFFFFF;color:#1C2430;font-size:13px;font-weight:600;text-decoration:none">%s</a>'%re.search(r'<h2 id="([^"]+)".*?</svg>(.*?)</h2>',x,re.S).groups() for x in NS)+'</nav>'
@@ -500,7 +505,7 @@ npage=page.split('<header',1)[0].replace('<title>Allen Quach — Certifications<
 <main style="max-width:1120px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column;gap:40px">
 {JUMP}
 {"".join(NS)}
-<footer style="border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Made for my own study; check against your course materials. Last updated December 2026.</footer>
+<footer style="border-top:1px solid #D8DDE4;padding-top:20px;font-size:13px;line-height:1.5;color:#4A5565">Made for my own study; check against your course materials. Last updated January 2027.</footer>
 </main>{SEARCH_JS}</div></body></html>
 """
 if __name__=='__main__':
