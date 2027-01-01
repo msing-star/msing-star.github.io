@@ -442,7 +442,7 @@ nsec("math",SIGMA,"Mathematics","Engineering math guides with worked examples an
 ]),
 nsec("physics",'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="4" ry="10"/>',"Physics & programming","Constants, estimating habits and object-oriented Java.",[
  doc("Approximations, Constants & Conversions","Estimating habits (small angles, first-order expansions, dimensional analysis, propagating uncertainties), then physical constants, unit conversions, SI prefixes and derived units.","notes/approximations-constants-conversions.pdf"),
- doc("Object-Oriented Programming in Java: A Mechanical Guide","What classes, objects, inheritance and interfaces do in memory, with tanks, breakers and motors as the examples. The companion appendix has two complete sample programs: a panel of branch circuits, and GFCI, AFCI and dual-function breakers.","notes/oop-java-guide.pdf",more=[("Appendix A: Panel programs","notes/oop-java-panel-programs.pdf")]),
+ doc("Object-Oriented Programming in Java: A Mechanical Guide","What classes, objects, inheritance and interfaces do in memory, with tanks, breakers and motors as the examples. The companion appendix has two complete sample programs: a panel of branch circuits, and GFCI, AFCI and dual-function breakers. The web app runs every example one line at a time and shows what changes in memory.","notes/oop-java-guide.pdf",more=[("Open web app","notes/oop-java-app.html"),("Appendix A: Panel programs","notes/oop-java-panel-programs.pdf")]),
 ]),
 nsec("bio",FLASK,"Chemistry & biochemistry","Pre-med and organic chemistry memorization sheets.",[
  doc("Periodic Table (Short Form)","Name, symbol and mass for every element on one sheet.","notes/periodic-table-a3.pdf","A3 landscape"),

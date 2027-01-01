@@ -118,6 +118,12 @@ def main():
         if rel not in EXCLUDE:
             scrub_xlsx(f, os.path.join(OUT, rel))
 
+    # Web apps: self-contained pages, copied as they are and scanned below.
+    for f in sorted(glob.glob(os.path.join(SRC, 'notes', '*.html')) + glob.glob(os.path.join(SRC, 'guides', '*.html'))):
+        rel = os.path.relpath(f, SRC).replace(os.sep, '/')
+        if rel not in EXCLUDE:
+            shutil.copyfile(f, os.path.join(OUT, rel))
+
     # Reuse the personal site's card definitions, with page counts/sizes read from the scrubbed copies.
     os.environ['SITE_ROOT'] = OUT
     spec = importlib.util.spec_from_file_location('sitebuild', os.path.join(HERE, 'build.py'))
@@ -193,7 +199,7 @@ def main():
 
     # Only keep PDFs the pages actually link.
     linked = set(re.findall(r'href="((?:guides|notes)/[^"]+)"', index + notes))
-    for f in glob.glob(os.path.join(OUT, '*', '*.pdf')) + glob.glob(os.path.join(OUT, '*', '*.xlsx')):
+    for f in glob.glob(os.path.join(OUT, '*', '*.pdf')) + glob.glob(os.path.join(OUT, '*', '*.xlsx')) + glob.glob(os.path.join(OUT, '*', '*.html')):
         if os.path.relpath(f, OUT).replace(os.sep, '/') not in linked:
             os.remove(f)
 
@@ -210,6 +216,11 @@ def main():
             problems += [f'{rel} {x}' for x in check_pdf(p)]
         elif rel.endswith('.xlsx'):
             problems += [f'{rel} {x}' for x in check_xlsx(p)]
+        elif rel.endswith('.html'):
+            t = open(p, encoding='utf-8').read()
+            problems += [f'{rel}: {m}' for m in sorted({m.group(0) for m in BLOCK.finditer(t)})]
+            if 'noindex' not in t:
+                problems.append(f'{rel}: no noindex tag')
         else:
             problems.append(f'unsupported file linked: {rel}')
     if problems:
